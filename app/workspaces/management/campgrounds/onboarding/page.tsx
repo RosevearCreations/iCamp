@@ -112,14 +112,28 @@ export default async function CampgroundOnboarding({
             These checks are not certified by the initial record count.
           </p>
           <ul>
-            <li><Link href={scoped(root + "/rules")}>Rules and policies</Link></li>
-            <li><Link href={scoped(root + "/assets")}>Facilities and amenities</Link></li>
-            <li><Link href={scoped(root + "/services")}>Services and charges</Link></li>
-            <li><Link href={scoped(root + "/operations-centre265")}>Operations and support</Link></li>
+            <li>
+              <Link href={scoped(root + "/rules")}>Rules and policies</Link>
+            </li>
+            <li>
+              <Link href={scoped(root + "/assets")}>
+                Facilities and amenities
+              </Link>
+            </li>
+            <li>
+              <Link href={scoped(root + "/services")}>
+                Services and charges
+              </Link>
+            </li>
+            <li>
+              <Link href={scoped(root + "/operations-centre265")}>
+                Operations and support
+              </Link>
+            </li>
           </ul>
           <p>
-            Staff assignment, branding, season, tax and payment approval must
-            be separately verified. No real payment or account is activated.
+            Staff assignment, branding, season, tax and payment approval must be
+            separately verified. No real payment or account is activated.
           </p>
         </section>
         <Link href={scoped(path)}>Refresh setup readiness</Link>

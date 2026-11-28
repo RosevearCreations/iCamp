@@ -74,8 +74,12 @@ export function TenantPlan() {
       {plan ? (
         <section className="content-panel" aria-live="polite">
           <h2>Review — not provisioned</h2>
-          <p>{plan.name} · {plan.region} · {plan.timezone}</p>
-          <p>{plan.siteCount} planned accommodations · {plan.season}</p>
+          <p>
+            {plan.name} · {plan.region} · {plan.timezone}
+          </p>
+          <p>
+            {plan.siteCount} planned accommodations · {plan.season}
+          </p>
           <ul>
             {plan.reviewRequired.map((item) => (
               <li key={item}>{item}</li>
