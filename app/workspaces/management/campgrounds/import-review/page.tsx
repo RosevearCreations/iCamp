@@ -46,7 +46,9 @@ export default async function MigrationReviewPage({
           </p>
           <ImportReview />
           <p>
-            <Link href={`/campground?campground=${encodeURIComponent(campground)}`}>
+            <Link
+              href={`/campground?campground=${encodeURIComponent(campground)}`}
+            >
               Return to assigned campground
             </Link>
           </p>

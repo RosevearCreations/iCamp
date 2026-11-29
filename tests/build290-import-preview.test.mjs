@@ -41,8 +41,7 @@ test("Build 290 flags duplicate references, invalid dates and overlap", () => {
       "\nR1,C1,12,2027-05-01,2027-05-03,226,50" +
       "\nR2,missing,12,2027-02-30,2027-05-03,10,20",
     seasonal:
-      IMPORT_HEADERS.seasonal +
-      "\nS1,C1,12,2027-05-02,2027-10-01,500,50",
+      IMPORT_HEADERS.seasonal + "\nS1,C1,12,2027-05-02,2027-10-01,500,50",
   });
   assert.equal(review.state, "REVIEW_REQUIRED");
   assert.equal(review.findings.length, 5);

@@ -111,12 +111,14 @@ export function ImportReview() {
           <p>Source validation only. No records imported or payments made.</p>
           <ul>
             {Object.entries(result.counts).map(([name, count]) => (
-              <li key={name}>{name}: {count} source rows</li>
+              <li key={name}>
+                {name}: {count} source rows
+              </li>
             ))}
           </ul>
           <p>
-            Totals for {result.validFinancialRows} amount-valid unique rows
-            (not an approved opening balance): {money(result.totalCents)} gross,
+            Totals for {result.validFinancialRows} amount-valid unique rows (not
+            an approved opening balance): {money(result.totalCents)} gross,
             {money(result.depositCents)} deposits,{" "}
             {money(result.outstandingCents)} outstanding.
           </p>
