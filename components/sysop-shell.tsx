@@ -72,6 +72,7 @@ export function SysopShell({
                 <li>
                   <Link href="/sysop">Read-only overview</Link>
                   <Link href="/sysop/accounts">User accounts & access</Link>
+                  <Link href="/sysop/onboarding">New campground plan</Link>
                   <Link href="/sysop/subscriptions">Tenant subscriptions</Link>
                 </li>
                 <li>

@@ -85,6 +85,15 @@ export default async function CampgroundPage({
         <section className="content-panel">
           <h2>Campground management</h2>
           <ul>
+            {authorization.permissions.includes("campground.configuration") ? (
+              <li>
+                <Link
+                  href={`/workspaces/management/campgrounds/import-review?${scope}`}
+                >
+                  Review campground data migration
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link href={`/workspaces/management/campgrounds/maps?${scope}`}>
                 Map publication and campsite service monitor
