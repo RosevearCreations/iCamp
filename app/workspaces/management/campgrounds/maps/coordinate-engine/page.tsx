@@ -221,7 +221,10 @@ export default async function MapCoordinateEnginePage({
               <ul>
                 {review.findings.slice(0, 100).map((finding, index) => (
                   <li key={index}>
-                    {mapObjects.find((item) => item.id === finding.objectId)?.code}{" "}
+                    {
+                      mapObjects.find((item) => item.id === finding.objectId)
+                        ?.code
+                    }{" "}
                     {finding.otherObjectId
                       ? " / " +
                         mapObjects.find(
@@ -236,9 +239,8 @@ export default async function MapCoordinateEnginePage({
                 <p>Only the first 100 review findings are displayed.</p>
               ) : null}
               <p>
-                Review actual polygon outlines and the authorized image.
-                Hidden or permission-filtered objects are not certified by
-                this review.
+                Review actual polygon outlines and the authorized image. Hidden
+                or permission-filtered objects are not certified by this review.
               </p>
             </>
           ) : (
