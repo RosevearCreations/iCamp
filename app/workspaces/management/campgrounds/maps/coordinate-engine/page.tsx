@@ -10,6 +10,7 @@ import {
   getCampgroundAuthorization,
   listAssignedCampgrounds,
 } from "@/lib/authz/postgres.mjs";
+import { reviewMap292 } from "@/lib/build292/map-review.mjs";
 import { listMapImageVersions } from "@/lib/map-images/postgres.mjs";
 import { listMapLayers } from "@/lib/map-layers/postgres.mjs";
 import { listMapObjects } from "@/lib/map-objects/postgres.mjs";
@@ -54,6 +55,12 @@ export default async function MapCoordinateEnginePage({
     redirect("/auth/not-authorized");
   }
 
+  if (
+    params.campground &&
+    !authorized.some((item) => item.campgroundId === params.campground)
+  )
+    redirect("/auth/not-authorized");
+
   const selected =
     authorized.find((item) => item.campgroundId === params.campground) ??
     authorized[0];
@@ -84,6 +91,9 @@ export default async function MapCoordinateEnginePage({
         activeVersion.id,
       )
     : [];
+  const review = activeVersion
+    ? reviewMap292(activeVersion, mapObjects, polygons, layers)
+    : null;
   const libraryHref =
     "/workspaces/management/campgrounds/maps?campground=" +
     encodeURIComponent(selected.campgroundId);
@@ -104,7 +114,7 @@ export default async function MapCoordinateEnginePage({
         </nav>
 
         <section className="hero-panel">
-          <p className="eyebrow">Build 023</p>
+          <p className="eyebrow">Build 292 · Advanced aerial map designer</p>
           <h1>Canonical Map Object Binding</h1>
           <p className="hero-panel__lead">
             Bind polygons and precise map points to stable canonical identities
@@ -181,6 +191,64 @@ export default async function MapCoordinateEnginePage({
               </Link>
             </div>
           )}
+        </section>
+
+        <section className="content-panel" aria-labelledby="review292">
+          <h2 id="review292">Image version and boundary review</h2>
+          {activeVersion && review ? (
+            <>
+              <p>
+                Editing version {activeVersion.versionNumber} ·{" "}
+                {activeVersion.isPublished ? "Published" : "Not published"} ·{" "}
+                {activeVersion.sourceWidth} × {activeVersion.sourceHeight}{" "}
+                pixels
+              </p>
+              <p>
+                {review.activeCount} visible active objects reviewed ·{" "}
+                {review.overlapCount} possible boundary overlaps.
+              </p>
+              <p>
+                Canonical publication readiness:{" "}
+                {review.publicationReady ? "Recorded" : "Not established"}.
+                Advisory review does not authorize publication.
+              </p>
+              {review.limited ? (
+                <p role="status">
+                  Overlap screening is limited to the first 1,000 eligible
+                  polygons. Review remaining boundaries manually.
+                </p>
+              ) : null}
+              <ul>
+                {review.findings.slice(0, 100).map((finding, index) => (
+                  <li key={index}>
+                    {
+                      mapObjects.find((item) => item.id === finding.objectId)
+                        ?.code
+                    }{" "}
+                    {finding.otherObjectId
+                      ? " / " +
+                        mapObjects.find(
+                          (item) => item.id === finding.otherObjectId,
+                        )?.code
+                      : ""}
+                    : {finding.message}
+                  </li>
+                ))}
+              </ul>
+              {review.findings.length > 100 ? (
+                <p>Only the first 100 review findings are displayed.</p>
+              ) : null}
+              <p>
+                Review actual polygon outlines and the authorized image. Hidden
+                or permission-filtered objects are not certified by this review.
+              </p>
+            </>
+          ) : (
+            <p>Activate an authorized overhead image to begin review.</p>
+          )}
+          <Link href={libraryHref}>
+            Manage image versions, publication and rollback
+          </Link>
         </section>
 
         <section className="content-panel" aria-labelledby="contract-heading">
