@@ -200,7 +200,8 @@ export default async function MapCoordinateEnginePage({
               <p>
                 Editing version {activeVersion.versionNumber} ·{" "}
                 {activeVersion.isPublished ? "Published" : "Not published"} ·{" "}
-                {activeVersion.sourceWidth} × {activeVersion.sourceHeight} pixels
+                {activeVersion.sourceWidth} × {activeVersion.sourceHeight}{" "}
+                pixels
               </p>
               <p>
                 {review.activeCount} visible active objects reviewed ·{" "}
