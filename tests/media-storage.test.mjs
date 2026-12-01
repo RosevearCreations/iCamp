@@ -94,7 +94,6 @@ test("Build 008 rejects unsafe signed URL lifetimes and missing private credenti
   );
 });
 
-
 test("Build 293 uses the modern secret key only in the API key header", async () => {
   const requests = [];
   const adapter = createSupabaseStorageAdapter({
