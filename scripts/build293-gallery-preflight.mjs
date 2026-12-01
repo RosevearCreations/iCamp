@@ -33,9 +33,14 @@ export function validateManifest293(catalogue, manifest, expectedSha) {
   }
   for (const row of catalogue.sites) {
     assert.ok(["campsite", "rental_cottage"].includes(row.kind));
-    add(row.kind === "rental_cottage" ? "cabin" : "site", row.site_code, unitViews);
+    add(
+      row.kind === "rental_cottage" ? "cabin" : "site",
+      row.site_code,
+      unitViews,
+    );
   }
-  for (const row of catalogue.facilities) add("facility", row.id, facilityViews);
+  for (const row of catalogue.facilities)
+    add("facility", row.id, facilityViews);
   assert.deepEqual(counts, { site: 328, cabin: 12, facility: 24 });
   assert.equal(manifest.images.length, slots.size);
   const files = [];
@@ -45,7 +50,10 @@ export function validateManifest293(catalogue, manifest, expectedSha) {
     const kind = image.entity_type;
     const code = image.entity_code;
     const view = image.view;
-    assert.ok(slots.delete(kind + ":" + code + ":" + view), "Unknown or duplicate slot");
+    assert.ok(
+      slots.delete(kind + ":" + code + ":" + view),
+      "Unknown or duplicate slot",
+    );
     assert.equal(image.upload_state, "not_uploaded");
     assert.ok(typeof image.caption === "string" && image.caption.trim());
     assert.ok(typeof image.alt_text === "string" && image.alt_text.trim());
@@ -62,10 +70,14 @@ export function validateManifest293(catalogue, manifest, expectedSha) {
       assert.ok(validHash(file.sha256), "Invalid digest");
       assert.ok(Number.isInteger(file.width) && file.width > 0);
       assert.ok(Number.isInteger(file.height) && file.height > 0);
-      const limit = variant === "thumbnail" ? 320 : variant === "optimized" ? 1200 : 4096;
+      const limit =
+        variant === "thumbnail" ? 320 : variant === "optimized" ? 1200 : 4096;
       assert.ok(Math.max(file.width, file.height) <= limit);
       if (variant !== "source") {
-        assert.ok(file.width <= image.source.width && file.height <= image.source.height);
+        assert.ok(
+          file.width <= image.source.width &&
+            file.height <= image.source.height,
+        );
       } else {
         assert.ok(Math.min(file.width, file.height) >= 450);
         assert.ok(!sources.has(file.sha256), "Duplicate source image");
@@ -75,19 +87,30 @@ export function validateManifest293(catalogue, manifest, expectedSha) {
     }
   }
   assert.equal(slots.size, 0);
-  return { counts, entities: entities.size, images: manifest.images.length, files };
+  return {
+    counts,
+    entities: entities.size,
+    images: manifest.images.length,
+    files,
+  };
 }
 
 export async function preflight293(cataloguePath, manifestPath) {
   const bytes = await readFile(cataloguePath);
-  assert.equal(sha256(bytes), catalogueSha, "Catalogue differs from approved source");
+  assert.equal(
+    sha256(bytes),
+    catalogueSha,
+    "Catalogue differs from approved source",
+  );
   const root = await realpath(resolve(manifestPath, ".."));
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const result = validateManifest293(JSON.parse(bytes), manifest, catalogueSha);
   for (const file of result.files) {
     const path = await realpath(resolve(root, file.path));
     const rel = relative(root, path);
-    assert.ok(rel && !isAbsolute(rel) && rel !== ".." && !rel.startsWith(".." + sep));
+    assert.ok(
+      rel && !isAbsolute(rel) && rel !== ".." && !rel.startsWith(".." + sep),
+    );
     const info = await stat(path);
     assert.ok(info.isFile() && info.size > 12 && info.size <= 12 * 1024 * 1024);
     const data = await readFile(path);
@@ -105,10 +128,19 @@ export async function preflight293(cataloguePath, manifestPath) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+) {
   try {
     assert.equal(process.argv.length, 4, "Supply catalogue and manifest paths");
-    console.log(JSON.stringify(await preflight293(process.argv[2], process.argv[3]), null, 2));
+    console.log(
+      JSON.stringify(
+        await preflight293(process.argv[2], process.argv[3]),
+        null,
+        2,
+      ),
+    );
   } catch (error) {
     console.error("Camp Rosevear preflight failed:", error.message);
     process.exitCode = 1;
