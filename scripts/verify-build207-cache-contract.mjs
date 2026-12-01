@@ -26,7 +26,7 @@ export function verifyBuild207CacheContract(inputs) {
     1,
     "Browser restore is isolated to browser lane",
   );
-  assert.equal(count("uses: actions/cache@v4"), 1);
+  assert.equal(count("uses: actions/cache@v6"), 1);
   const browser = ci.split("  e2e:\n")[1]?.split("  database:\n")[0];
   assert.ok(browser, "Browser job must remain present");
   assert.match(browser, /path: ~\/\.cache\/ms-playwright/);
