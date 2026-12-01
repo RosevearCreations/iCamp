@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { SectionHeading } from "@/components/section-heading";
 import {
@@ -114,6 +115,19 @@ export function DiscoveryResults({
   generatedAt: string;
   wayfinding: PublicWayfindingPoint[];
 }>) {
+  const router = useRouter();
+  const [refreshing, startRefresh] = useTransition();
+
+  useEffect(() => {
+    if (refreshing) return;
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        startRefresh(() => router.refresh());
+      }
+    }, 60_000);
+    return () => window.clearInterval(interval);
+  }, [refreshing, router, startRefresh]);
+
   const storageKey = `icamp:public-discovery:comparison:v1:${context.campgroundSlug}`;
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [saved, setSaved] = useState<SavedPublicComparison | null>(null);
@@ -244,9 +258,23 @@ export function DiscoveryResults({
           <time dateTime={generatedAt}>
             {new Date(generatedAt).toUTCString()}
           </time>
-          . Refresh to re-read reservations, temporary holds, management
-          restrictions, turnover and seasonal assignments. A green result is not
-          a reservation or hold.
+          . This map refreshes every minute while the page is visible. Refresh
+          now to re-read reservations, temporary holds, management restrictions,
+          turnover and seasonal assignments. A green result is not a reservation
+          or hold.
+        </p>
+        <button
+          type="button"
+          className="primary-button"
+          disabled={refreshing}
+          onClick={() => startRefresh(() => router.refresh())}
+        >
+          {refreshing ? "Checking availability…" : "Refresh availability"}
+        </button>
+        <p role="status" aria-live="polite">
+          {refreshing
+            ? "Checking current inventory; the map still shows the last snapshot."
+            : "Availability is a snapshot. Booking must confirm inventory again."}
         </p>
       </section>
 
