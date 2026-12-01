@@ -93,3 +93,40 @@ test("Build 008 rejects unsafe signed URL lifetimes and missing private credenti
     /between 60 and 900 seconds/,
   );
 });
+
+
+test("Build 293 uses the modern secret key only in the API key header", async () => {
+  const requests = [];
+  const adapter = createSupabaseStorageAdapter({
+    projectUrl: "https://example.supabase.co",
+    secretKey: "sb_secret_fixture_not_a_real_key",
+    fetchImpl: async (url, init) => {
+      requests.push({ url, init });
+      return new Response(JSON.stringify({ signedURL: "/object/sign/test" }), {
+        status: 200,
+      });
+    },
+  });
+
+  await adapter.uploadValidatedObject({
+    bucketKey: "icamp-internal-media",
+    objectKey: "scope/asset.webp",
+    contentType: "image/webp",
+    body: new Uint8Array([1, 2, 3]),
+  });
+  await adapter.createSignedReadUrl({
+    bucketKey: "icamp-internal-media",
+    objectKey: "scope/asset.webp",
+  });
+  await adapter.deleteObject({
+    bucketKey: "icamp-internal-media",
+    objectKey: "scope/asset.webp",
+  });
+
+  assert.equal(requests.length, 3);
+  for (const { init } of requests) {
+    assert.equal(init.headers.apikey, "sb_secret_fixture_not_a_real_key");
+    assert.equal(init.headers.authorization, undefined);
+  }
+  assert.equal(requests[0].init.headers["x-upsert"], "false");
+});
