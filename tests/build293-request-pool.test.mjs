@@ -12,17 +12,29 @@ test("import requests share bounded clients and explicitly close on success and 
   let closed = 0;
   const makePool = (config) => {
     assert.equal(config.max, 2);
-    return { on() {}, async end() { closed++; } };
+    return {
+      on() {},
+      async end() {
+        closed++;
+      },
+    };
   };
   try {
     await withImportPool293(async () => {
       const p = currentImportPool293();
       assert.ok(p);
-      await withImportPool293(async () => assert.equal(currentImportPool293(), p), makePool);
+      await withImportPool293(
+        async () => assert.equal(currentImportPool293(), p),
+        makePool,
+      );
     }, makePool);
     assert.equal(closed, 1);
     assert.equal(currentImportPool293(), undefined);
-    await assert.rejects(withImportPool293(async () => { throw Error("failed"); }, makePool));
+    await assert.rejects(
+      withImportPool293(async () => {
+        throw Error("failed");
+      }, makePool),
+    );
     assert.equal(closed, 2);
     assert.equal(currentImportPool293(), undefined);
   } finally {
@@ -32,7 +44,13 @@ test("import requests share bounded clients and explicitly close on success and 
 });
 
 test("classifies pool exhaustion, not incorrect manifest or permission errors", () => {
-  assert.equal(isImportConnectionError293({ code: "XX000", message: "(EMAXCONNSESSION) max clients reached" }), true);
+  assert.equal(
+    isImportConnectionError293({
+      code: "XX000",
+      message: "(EMAXCONNSESSION) max clients reached",
+    }),
+    true,
+  );
   assert.equal(isImportConnectionError293({ code: "53300" }), true);
   assert.equal(isImportConnectionError293(Error("Wrong manifest")), false);
 });
