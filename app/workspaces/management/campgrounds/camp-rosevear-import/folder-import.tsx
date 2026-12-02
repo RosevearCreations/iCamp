@@ -5,6 +5,16 @@ import type { FolderPlan293 } from "@/lib/build293/folder-import.mjs";
 
 const endpoint = "/api/build293/folder-import";
 
+async function postWithCapacityRetry(body: FormData) {
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetch(endpoint, { method: "POST", body });
+    if (![502, 503, 504].includes(response.status) || attempt >= 3)
+      return response;
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, 5000 * 2 ** attempt));
+  }
+}
+
 export function FolderImport() {
   const selected = useRef<File[]>([]);
   const stop = useRef(false);
@@ -36,7 +46,7 @@ export function FolderImport() {
       const form = new FormData();
       form.set("mode", "plan");
       form.set("manifest", manifest);
-      const response = await fetch(endpoint, { method: "POST", body: form });
+      const response = await postWithCapacityRetry(form);
       if (!response.ok)
         throw new Error("Manifest or staff authorization rejected.");
       const plan = (await response.json()) as FolderPlan293;
@@ -78,7 +88,7 @@ export function FolderImport() {
         body.set("entry", JSON.stringify(entry));
         body.set("ticket", ticket);
         body.set("file", files.get(entry.path)!);
-        const result = await fetch(endpoint, { method: "POST", body });
+        const result = await postWithCapacityRetry(body);
         if (!result.ok)
           throw new Error(
             "Transfer paused at " +
