@@ -22,7 +22,9 @@ export interface FolderPlan293 {
   entries: FolderTicket293[];
 }
 export const maxUpload293: number;
-export function authorizeFolder293(session: ActiveSession | null): Promise<boolean>;
+export function authorizeFolder293(
+  session: ActiveSession | null,
+): Promise<boolean>;
 export function createFolderPlan293(
   raw: string,
   sessionId: string,
