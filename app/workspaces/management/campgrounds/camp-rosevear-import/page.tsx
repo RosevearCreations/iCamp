@@ -21,7 +21,11 @@ export default async function CampRosevearImportPage() {
       <div className="page-stack">
         <section className="hero-panel">
           <h1>Camp Rosevear approved image importer</h1>
-          <p>Choose the existing gallery_import folder. Images are privately staged and independently checksum-verified. No public gallery, bookings, payments or campground activation are changed.</p>
+          <p>
+            Choose the existing gallery_import folder. Images are privately
+            staged and independently checksum-verified. No public gallery,
+            bookings, payments or campground activation are changed.
+          </p>
         </section>
         <FolderImport />
       </div>
