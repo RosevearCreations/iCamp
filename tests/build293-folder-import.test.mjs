@@ -10,14 +10,41 @@ import {
 
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const facilities = [
-  "SWIM", "DOCK", "LAUNCH", "BOAT-P", "G2", "G3", "WA", "WB", "WC", "P1",
-  "P2", "PLAY", "ADULT", "PIRATE", "ARCADE", "BALL", "AMP-O", "AMP-I",
-  "OFFICE", "STORE", "MAINT", "WASTE", "RENT", "G1",
+  "SWIM",
+  "DOCK",
+  "LAUNCH",
+  "BOAT-P",
+  "G2",
+  "G3",
+  "WA",
+  "WB",
+  "WC",
+  "P1",
+  "P2",
+  "PLAY",
+  "ADULT",
+  "PIRATE",
+  "ARCADE",
+  "BALL",
+  "AMP-O",
+  "AMP-I",
+  "OFFICE",
+  "STORE",
+  "MAINT",
+  "WASTE",
+  "RENT",
+  "G1",
 ];
 function manifest() {
   const entities = [
-    ...Array.from({ length: 328 }, (_, i) => ["site", String(i + 1).padStart(3, "0")]),
-    ...Array.from({ length: 12 }, (_, i) => ["cabin", "C" + String(i + 1).padStart(2, "0")]),
+    ...Array.from({ length: 328 }, (_, i) => [
+      "site",
+      String(i + 1).padStart(3, "0"),
+    ]),
+    ...Array.from({ length: 12 }, (_, i) => [
+      "cabin",
+      "C" + String(i + 1).padStart(2, "0"),
+    ]),
     ...facilities.map((id) => ["facility", id]),
   ];
   return {
@@ -26,9 +53,12 @@ function manifest() {
     publication: "private_draft_noindex",
     source_sha256: scope293.sourceSha256,
     images: entities.flatMap(([kind, code]) =>
-      (kind === "facility" ? ["overview", "approach", "feature", "alternate"] :
-        ["entrance", "rear", "left", "right"]).map((view) => {
-        const stem = (kind === "facility" ? "facility_" : "") + code + "_" + view;
+      (kind === "facility"
+        ? ["overview", "approach", "feature", "alternate"]
+        : ["entrance", "rear", "left", "right"]
+      ).map((view) => {
+        const stem =
+          (kind === "facility" ? "facility_" : "") + code + "_" + view;
         const file = (variant, size) => ({
           path: kind + "_" + code + "/" + stem + variant + ".webp",
           sha256: digest(stem + variant),
@@ -36,10 +66,15 @@ function manifest() {
           height: size,
         });
         return {
-          entity_type: kind, entity_code: code, view,
-          filename: stem + ".webp", upload_state: "not_uploaded",
-          caption: "Synthetic fixture", alt_text: "Synthetic fixture",
-          source: file("", 512), thumbnail: file("_thumbnail", 320),
+          entity_type: kind,
+          entity_code: code,
+          view,
+          filename: stem + ".webp",
+          upload_state: "not_uploaded",
+          caption: "Synthetic fixture",
+          alt_text: "Synthetic fixture",
+          source: file("", 512),
+          thumbnail: file("_thumbnail", 320),
           optimized: file("_optimized", 512),
         };
       }),
@@ -77,9 +112,8 @@ test("reject duplicate and wrong-tenant manifests before returning upload ticket
 });
 
 test("reject mismatched bytes before storage operations", () => {
-  const { entry } = createFolderPlan293(
-    JSON.stringify(manifest()), "s", "k",
-  ).entries[0];
+  const { entry } = createFolderPlan293(JSON.stringify(manifest()), "s", "k")
+    .entries[0];
   assert.throws(() => verifyFolderImage293(entry, Buffer.from("bad")));
   assert.throws(() => verifyFolderImage293(entry, Buffer.alloc(80)));
 });
