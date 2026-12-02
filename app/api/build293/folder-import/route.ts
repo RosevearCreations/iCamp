@@ -6,6 +6,10 @@ import {
   stageFolderFile293,
 } from "@/lib/build293/folder-import.mjs";
 import { getMediaStorageConfig } from "@/lib/media/storage.mjs";
+import {
+  isImportConnectionError293,
+  withImportPool293,
+} from "@/lib/build293/request-pool.mjs";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -13,6 +17,24 @@ export const maxDuration = 60;
 const headers = { "Cache-Control": "private, no-store, max-age=0" };
 
 export async function POST(request: Request) {
+  try {
+    return await withImportPool293(() => handleImport(request));
+  } catch (error) {
+    if (isImportConnectionError293(error)) {
+      return Response.json(
+        { error: "Database temporarily busy; retry the same file." },
+        { status: 503, headers: { ...headers, "Retry-After": "5" } },
+      );
+    }
+    console.error("Build293 request failed outside file validation.");
+    return Response.json(
+      { error: "Private import temporarily unavailable." },
+      { status: 500, headers },
+    );
+  }
+}
+
+async function handleImport(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin)
     return Response.json(
       { error: "Cross-origin import denied." },
@@ -62,7 +84,8 @@ export async function POST(request: Request) {
       bytes: new Uint8Array(await file.arrayBuffer()),
     });
     return Response.json(receipt, { headers });
-  } catch {
+  } catch (error) {
+    if (isImportConnectionError293(error)) throw error;
     return Response.json(
       {
         error:
