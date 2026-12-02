@@ -17,13 +17,26 @@ export function BlueprintImport() {
         body: file,
         headers: { "Content-Type": "application/json" },
       });
-      if (!response.ok) throw new Error("Catalogue import could not complete. No partial catalogue was committed.");
+      if (!response.ok)
+        throw new Error(
+          "Catalogue import could not complete. No partial catalogue was committed.",
+        );
       const result = await response.json();
-      if (result.state !== "CATALOGUE_IMPORTED" || result.accommodations !== 340 || result.facilities !== 24)
+      if (
+        result.state !== "CATALOGUE_IMPORTED" ||
+        result.accommodations !== 340 ||
+        result.facilities !== 24
+      )
         throw new Error("Catalogue receipt did not confirm expected counts.");
-      setMessage("340 accommodations and 24 facilities recorded privately. Original blueprint retained. Map geometry and gallery associations remain unpublished.");
+      setMessage(
+        "340 accommodations and 24 facilities recorded privately. Original blueprint retained. Map geometry and gallery associations remain unpublished.",
+      );
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Catalogue import interrupted.");
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Catalogue import interrupted.",
+      );
     } finally {
       setRunning(false);
     }
@@ -31,11 +44,26 @@ export function BlueprintImport() {
   return (
     <section className="content-panel">
       <h2>Import the original campground catalogue</h2>
-      <p>Use the unchanged campground_blueprint.json from the original worker folder. No site-by-site entry.</p>
-      <label>Original blueprint
-        <input type="file" accept=".json,application/json" disabled={running} onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
+      <p>
+        Use the unchanged campground_blueprint.json from the original worker
+        folder. No site-by-site entry.
+      </p>
+      <label>
+        Original blueprint
+        <input
+          type="file"
+          accept=".json,application/json"
+          disabled={running}
+          onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+        />
       </label>
-      <button type="button" disabled={!file || running} onClick={() => void importCatalogue()}>Import private campground catalogue</button>
+      <button
+        type="button"
+        disabled={!file || running}
+        onClick={() => void importCatalogue()}
+      >
+        Import private campground catalogue
+      </button>
       <p role="status">{message}</p>
     </section>
   );
