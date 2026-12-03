@@ -17,13 +17,17 @@ export function BlueprintImport() {
         body: file,
         headers: { "Content-Type": "application/json" },
       });
+      const result = await response.json().catch(() => null);
       if (!response.ok)
         throw new Error(
-          "Catalogue import could not complete. No partial catalogue was committed.",
+          typeof result?.error === "string"
+            ? result.error
+            : "Catalogue import could not complete (HTTP " +
+                response.status +
+                ").",
         );
-      const result = await response.json();
       if (
-        result.state !== "CATALOGUE_IMPORTED" ||
+        result?.state !== "CATALOGUE_IMPORTED" ||
         result.accommodations !== 340 ||
         result.facilities !== 24
       )
