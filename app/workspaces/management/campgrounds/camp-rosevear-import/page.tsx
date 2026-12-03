@@ -5,6 +5,7 @@ import { AppShell } from "@/components/app-shell";
 import { requireStaff } from "@/lib/auth/current-session";
 import { authorizeFolder293 } from "@/lib/build293/folder-import.mjs";
 import { FolderImport } from "./folder-import";
+import { BlueprintImport } from "./blueprint-import";
 
 const path = "/workspaces/management/campgrounds/camp-rosevear-import";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,7 @@ export default async function CampRosevearImportPage() {
             bookings, payments or campground activation are changed.
           </p>
         </section>
+        <BlueprintImport />
         <FolderImport />
       </div>
     </AppShell>
