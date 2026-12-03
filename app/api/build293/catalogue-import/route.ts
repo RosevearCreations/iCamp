@@ -59,7 +59,8 @@ async function handleCatalogue(request: Request) {
     return Response.json(
       {
         error:
-          "Catalogue import denied or failed; no partial catalogue committed. Reference: " + safeCode,
+          "Catalogue import denied or failed; no partial catalogue committed. Reference: " +
+          safeCode,
       },
       { status: 400, headers },
     );
