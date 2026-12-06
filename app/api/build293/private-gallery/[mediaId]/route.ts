@@ -23,7 +23,10 @@ export async function GET(
         return Response.json({ error: "Not found." }, { status: 404, headers });
       const config = getMediaStorageConfig();
       if (!config.projectUrl || !config.secretKey)
-        return Response.json({ error: "Unavailable." }, { status: 503, headers });
+        return Response.json(
+          { error: "Unavailable." },
+          { status: 503, headers },
+        );
       const adapter = createSupabaseStorageAdapter({
         projectUrl: config.projectUrl,
         secretKey: config.secretKey,
@@ -33,15 +36,24 @@ export async function GET(
         expiresIn: 60,
       });
       const url = new URL(signed.url);
-      if (url.origin !== new URL(config.projectUrl).origin ||
-        !url.pathname.startsWith("/storage/v1/object/sign/"))
+      if (
+        url.origin !== new URL(config.projectUrl).origin ||
+        !url.pathname.startsWith("/storage/v1/object/sign/")
+      )
         throw new Error("Unexpected signed storage URL.");
       return new Response(null, {
         status: 302,
-        headers: { ...headers, Location: url.href, "Referrer-Policy": "no-referrer" },
+        headers: {
+          ...headers,
+          Location: url.href,
+          "Referrer-Policy": "no-referrer",
+        },
       });
     });
   } catch {
-    return Response.json({ error: "Gallery temporarily unavailable." }, { status: 503, headers });
+    return Response.json(
+      { error: "Gallery temporarily unavailable." },
+      { status: 503, headers },
+    );
   }
 }
