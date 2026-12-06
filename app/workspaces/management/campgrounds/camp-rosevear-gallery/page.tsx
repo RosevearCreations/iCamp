@@ -31,14 +31,19 @@ export default async function GalleryPage({
       <div className="page-stack">
         <section className="content-panel">
           <h1>Camp Rosevear private gallery</h1>
-          <p>Fictional approved demonstration photographs. No public publication.</p>
+          <p>
+            Fictional approved demonstration photographs. No public publication.
+          </p>
           <form action={path}>
             <label>
               Campsite, cabin or facility
               <select name="entity" defaultValue={selected}>
                 <option value="">Select an entity</option>
                 {data.entities.map((entity) => (
-                  <option key={entity.kind + ":" + entity.code} value={entity.kind + ":" + entity.code}>
+                  <option
+                    key={entity.kind + ":" + entity.code}
+                    value={entity.kind + ":" + entity.code}
+                  >
                     {entity.kind} {entity.code} — {entity.name}
                   </option>
                 ))}
