@@ -52,6 +52,11 @@ export interface ReservationCheckoutContext {
     };
   };
   defaultLodgingKind?: "tent" | "rv" | "cottage";
+  rigLimits?: {
+    maxRvLengthMeters: number | null;
+    maxRvWidthMeters: number | null;
+    maxRvHeightMeters: number | null;
+  };
   bookingCharges?: {
     automaticTotalCents: number;
     items: Array<{
