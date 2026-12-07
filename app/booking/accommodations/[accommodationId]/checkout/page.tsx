@@ -405,11 +405,17 @@ export default async function ReservationCheckoutPage({
                 </p>
                 <dl>
                   <dt>Recorded maximum RV length</dt>
-                  <dd>{recordedRigLimit(checkout.rigLimits?.maxRvLengthMeters)}</dd>
+                  <dd>
+                    {recordedRigLimit(checkout.rigLimits?.maxRvLengthMeters)}
+                  </dd>
                   <dt>Recorded maximum RV width</dt>
-                  <dd>{recordedRigLimit(checkout.rigLimits?.maxRvWidthMeters)}</dd>
+                  <dd>
+                    {recordedRigLimit(checkout.rigLimits?.maxRvWidthMeters)}
+                  </dd>
                   <dt>Recorded maximum RV height</dt>
-                  <dd>{recordedRigLimit(checkout.rigLimits?.maxRvHeightMeters)}</dd>
+                  <dd>
+                    {recordedRigLimit(checkout.rigLimits?.maxRvHeightMeters)}
+                  </dd>
                 </dl>
                 <p>
                   These are recorded equipment limits, not the overall site
