@@ -4,6 +4,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { AppShell } from "@/components/app-shell";
 import { BookingExtrasSelector } from "@/components/booking-extras-selector";
+import { CheckoutHoldClock } from "@/components/checkout-hold-clock";
+import { recordedRigLimit } from "@/lib/reservation-checkout/hold-clock.mjs";
 import {
   BookingJourney,
   CheckoutSectionLinks,
@@ -28,6 +30,9 @@ export const metadata: Metadata = {
 function checkoutErrorMessage(code: string) {
   if (code === "ICAMP_SERVICE_CAPACITY_EXCEEDED") {
     return "One of the selected extras has reached its shared daily capacity. Remove that extra or ask the campground about another date. No reservation or payment was created.";
+  }
+  if (code === "ICAMP_CHECKOUT_RIG_FIT_REJECTED") {
+    return "The selected equipment, services, accessibility needs or pets do not match the recorded accommodation limits. Review the requirements below or select another site. No reservation was created.";
   }
   if (code === "ICAMP_CHECKOUT_HOLD_EXPIRED") {
     return "Your temporary hold expired. Return to the booking map and select the accommodation again.";
@@ -185,6 +190,10 @@ export default async function ReservationCheckoutPage({
             {new Date(checkout.hold.expiresAt).toLocaleString("en-CA")}. The
             server revalidates the hold and all booking rules when you submit.
           </p>
+          <CheckoutHoldClock
+            expiresAt={new Date(checkout.hold.expiresAt).toISOString()}
+            mapHref={fullMapHref}
+          />
         </section>
 
         <BookingJourney
@@ -393,6 +402,25 @@ export default async function ReservationCheckoutPage({
                 <p>
                   If this is an RV stay, provide the dimensions and requested
                   service so the server can revalidate fit.
+                </p>
+                <dl>
+                  <dt>Recorded maximum RV length</dt>
+                  <dd>
+                    {recordedRigLimit(checkout.rigLimits?.maxRvLengthMeters)}
+                  </dd>
+                  <dt>Recorded maximum RV width</dt>
+                  <dd>
+                    {recordedRigLimit(checkout.rigLimits?.maxRvWidthMeters)}
+                  </dd>
+                  <dt>Recorded maximum RV height</dt>
+                  <dd>
+                    {recordedRigLimit(checkout.rigLimits?.maxRvHeightMeters)}
+                  </dd>
+                </dl>
+                <p>
+                  These are recorded equipment limits, not the overall site
+                  dimensions or a guarantee of access. The server checks
+                  compatibility before creating a reservation.
                 </p>
                 <label>
                   <span>RV length (metres)</span>
