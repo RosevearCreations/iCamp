@@ -44,9 +44,9 @@ export default async function CampRosevearImportPage({
           <h2>Original private map projection</h2>
           <p>
             Upload the exact original overhead.webp in Map Management and make
-            its version active, but do not publish it. This action imports
-            364 polygons and 664 fictional utility positions atomically.
-            It never certifies physical conditions or accessible routes.
+            its version active, but do not publish it. This action imports 364
+            polygons and 664 fictional utility positions atomically. It never
+            certifies physical conditions or accessible routes.
           </p>
           <Link href="/workspaces/management/campgrounds/maps?campground=a8500000-0000-4000-8000-000000000002">
             Open Map Management
@@ -55,7 +55,9 @@ export default async function CampRosevearImportPage({
             <button type="submit">Project the original private map</button>
           </form>
           {params.map === "imported" ? (
-            <p role="status">Private map projection completed. No publication.</p>
+            <p role="status">
+              Private map projection completed. No publication.
+            </p>
           ) : params.map === "review" ? (
             <p role="alert">
               Projection was not completed. Verify the exact active unpublished

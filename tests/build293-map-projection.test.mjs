@@ -13,10 +13,18 @@ test("normalized source coordinates scale to the original overhead image", () =>
 
 test("private projection preserves a valid polygon and rejects crossing edges", () => {
   const polygon = projectBlueprintPolygon293([
-    [0.1, 0.1], [0.2, 0.1], [0.2, 0.2], [0.1, 0.2],
+    [0.1, 0.1],
+    [0.2, 0.1],
+    [0.2, 0.2],
+    [0.1, 0.2],
   ]);
   assert.equal(polygon.vertices.length, 4);
-  assert.throws(() => projectBlueprintPolygon293([
-    [0.1, 0.1], [0.2, 0.2], [0.1, 0.2], [0.2, 0.1],
-  ]));
+  assert.throws(() =>
+    projectBlueprintPolygon293([
+      [0.1, 0.1],
+      [0.2, 0.2],
+      [0.1, 0.2],
+      [0.2, 0.1],
+    ]),
+  );
 });
