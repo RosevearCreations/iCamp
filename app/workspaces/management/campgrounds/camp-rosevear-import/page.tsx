@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/app-shell";
@@ -27,6 +28,11 @@ export default async function CampRosevearImportPage() {
             staged and independently checksum-verified. No public gallery,
             bookings, payments or campground activation are changed.
           </p>
+        </section>
+        <section className="content-panel">
+          <Link href="/workspaces/management/campgrounds/camp-rosevear-gallery">
+            View linked private campground photographs
+          </Link>
         </section>
         <BlueprintImport />
         <FolderImport />
