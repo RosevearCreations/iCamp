@@ -7,6 +7,7 @@ import { requireStaff } from "@/lib/auth/current-session";
 import { authorizeFolder293 } from "@/lib/build293/folder-import.mjs";
 import { FolderImport } from "./folder-import";
 import { BlueprintImport } from "./blueprint-import";
+import { projectPrivateMapAction } from "./map-actions";
 
 const path = "/workspaces/management/campgrounds/camp-rosevear-import";
 export const dynamic = "force-dynamic";
@@ -15,7 +16,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function CampRosevearImportPage() {
+export default async function CampRosevearImportPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ map?: string }>;
+}) {
+  const params = await searchParams;
   const session = await requireStaff(path);
   if (!(await authorizeFolder293(session))) redirect("/auth/not-authorized");
   return (
@@ -33,6 +39,31 @@ export default async function CampRosevearImportPage() {
           <Link href="/workspaces/management/campgrounds/camp-rosevear-gallery">
             View linked private campground photographs
           </Link>
+        </section>
+        <section className="content-panel">
+          <h2>Original private map projection</h2>
+          <p>
+            Upload the exact original overhead.webp in Map Management and make
+            its version active, but do not publish it. This action imports 364
+            polygons and 664 fictional utility positions atomically. It never
+            certifies physical conditions or accessible routes.
+          </p>
+          <Link href="/workspaces/management/campgrounds/maps?campground=a8500000-0000-4000-8000-000000000002">
+            Open Map Management
+          </Link>
+          <form action={projectPrivateMapAction}>
+            <button type="submit">Project the original private map</button>
+          </form>
+          {params.map === "imported" ? (
+            <p role="status">
+              Private map projection completed. No publication.
+            </p>
+          ) : params.map === "review" ? (
+            <p role="alert">
+              Projection was not completed. Verify the exact active unpublished
+              image and existing bindings; no partial changes were committed.
+            </p>
+          ) : null}
         </section>
         <BlueprintImport />
         <FolderImport />
