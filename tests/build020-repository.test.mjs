@@ -16,7 +16,7 @@ test("Build 020 persists polygons against an exact map image version", async () 
     /jsonb_array_length\(geometry -> 'vertices'\) between 3 and 256/u,
   );
   assert.match(postgres, /validateStoredMapPolygon/u);
-  assert.match(postgres, /has_campground_permission/u);
+  assert.match(postgres, /hasCampgroundPermissionWithClient/u);
   assert.match(postgres, /row_version/u);
   assert.match(postgres, /appendAuditEvent/u);
 });
