@@ -129,3 +129,18 @@ test("Build 062 hooks canonical reservation workflows", () => {
   assert.match(management, /credentialLifecycleShortened/u);
   assert.match(management, /credentialLifecycleRevokedCount/u);
 });
+
+test("Build 294 rejects cross-reservation credential idempotency replay", () => {
+  const service = fs.readFileSync(
+    new URL("../lib/access-credential-lifecycle/postgres.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    service,
+    /if \(existing\.rows\[0\]\.reservation_id !== reservationId\) \{\s*throw new Error\(/u,
+  );
+  assert.match(
+    service,
+    /Credential idempotency key belongs to another reservation/u,
+  );
+});
