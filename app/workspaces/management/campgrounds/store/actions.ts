@@ -66,6 +66,7 @@ export async function reviewStoreCartAction(form: FormData) {
       campgroundId,
       cartId: field(form, "cartId"),
       decision: field(form, "decision"),
+      expectedRowVersion: Number(field(form, "rowVersion")),
     });
     refresh();
   } catch (error) {
