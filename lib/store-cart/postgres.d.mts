@@ -104,4 +104,5 @@ export function reviewStoreCart(input: {
   campgroundId: string;
   cartId: string;
   decision: string;
+  expectedRowVersion: number;
 }): Promise<void>;
