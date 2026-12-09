@@ -26,5 +26,8 @@ test("Build303 preserves immutable tag evidence and locks exact eligible pickup"
   ]) {
     assert.ok(sql.includes(rule), rule);
   }
-  assert.doesNotMatch(sql, /security definer|grant\s|disable row level security/iu);
+  assert.doesNotMatch(
+    sql,
+    /security definer|grant\s|disable row level security/iu,
+  );
 });
