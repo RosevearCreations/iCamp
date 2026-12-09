@@ -314,6 +314,11 @@ export default async function ManageStorePage({
                         value={selected.campgroundId}
                       />
                       <input type="hidden" name="cartId" value={cart.id} />
+                      <input
+                        type="hidden"
+                        name="rowVersion"
+                        value={cart.rowVersion}
+                      />
                       <button
                         type="submit"
                         name="decision"
