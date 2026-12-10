@@ -8,6 +8,7 @@ import { authorizeFolder293 } from "@/lib/build293/folder-import.mjs";
 import { FolderImport } from "./folder-import";
 import { BlueprintImport } from "./blueprint-import";
 import { projectPrivateMapAction } from "./map-actions";
+import { importOperationalGuestsAction } from "./guest-import-actions";
 
 const path = "/workspaces/management/campgrounds/camp-rosevear-import";
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export default async function CampRosevearImportPage({
   searchParams,
 }: {
-  searchParams: Promise<{ map?: string }>;
+  searchParams: Promise<{ map?: string; guests?: string }>;
 }) {
   const params = await searchParams;
   const session = await requireStaff(path);
@@ -62,6 +63,29 @@ export default async function CampRosevearImportPage({
             <p role="alert">
               Projection was not completed. Verify the exact active unpublished
               image and existing bindings; no partial changes were committed.
+            </p>
+          ) : null}
+        </section>
+        <section className="content-panel">
+          <h2>Private fictional guest records</h2>
+          <p>
+            Import the approved guest fixture file: 96 guest profiles and 96
+            saved vehicle descriptions. No guest accounts, contact delivery,
+            public activation or vehicle registrations are created.
+          </p>
+          <form action={importOperationalGuestsAction}>
+            <label>
+              Approved guest fixture JSON
+              <input name="guestFile" type="file" accept=".json" required />
+            </label>
+            <button type="submit">Import private fictional guests</button>
+          </form>
+          {params.guests === "imported" ? (
+            <p role="status">96 guests and 96 vehicle descriptions verified.</p>
+          ) : params.guests === "review" ? (
+            <p role="alert">
+              Import not completed. Check the exact file and permissions.
+              Existing records are not overwritten.
             </p>
           ) : null}
         </section>
