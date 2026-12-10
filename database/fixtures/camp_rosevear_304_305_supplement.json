@@ -1,0 +1,2293 @@
+{
+  "dataset_id": "CR-OPS-304-305-V1",
+  "parent_dataset_id": "CR-OPS-300-V1",
+  "tenant_slug": "camp-rosevear-sample",
+  "tenant_id": "a8500000-0000-4000-8000-000000000002",
+  "fictional": true,
+  "import_mode": "staging_only_no_live_actions",
+  "timezone": "America/Toronto",
+  "currency": "CAD",
+  "fixture_clock": "2027 summer; scenario-specific, not current operational status",
+  "tables": {
+    "wifi_packages": [
+      {
+        "id": "CR-T-WIFI-PACKAGES-0001",
+        "name": "Day",
+        "duration_hours": 24,
+        "price_cents": 500,
+        "device_limit": 2,
+        "enabled_demo": true,
+        "provider_activation": false,
+        "fictional": true,
+        "existing_catalogue_id": "CR-T-SERVICE-CATALOGUE-0004"
+      },
+      {
+        "id": "CR-T-WIFI-PACKAGES-0002",
+        "name": "Weekend",
+        "duration_hours": 48,
+        "price_cents": 900,
+        "device_limit": 3,
+        "enabled_demo": true,
+        "provider_activation": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-PACKAGES-0003",
+        "name": "Week",
+        "duration_hours": 168,
+        "price_cents": 1800,
+        "device_limit": 4,
+        "enabled_demo": true,
+        "provider_activation": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-PACKAGES-0004",
+        "name": "30-day",
+        "duration_hours": 720,
+        "price_cents": 3500,
+        "device_limit": 5,
+        "enabled_demo": true,
+        "provider_activation": false,
+        "fictional": true
+      }
+    ],
+    "wifi_zones": [
+      {
+        "id": "CR-T-WIFI-ZONES-0001",
+        "facility_code": "OFFICE",
+        "ssid_label": "DEMO-ZONE-1",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0002",
+        "facility_code": "STORE",
+        "ssid_label": "DEMO-ZONE-2",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0003",
+        "facility_code": "AMP-I",
+        "ssid_label": "DEMO-ZONE-3",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0004",
+        "facility_code": "ARCADE",
+        "ssid_label": "DEMO-ZONE-4",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0005",
+        "facility_code": "WA",
+        "ssid_label": "DEMO-ZONE-5",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0006",
+        "facility_code": "WB",
+        "ssid_label": "DEMO-ZONE-6",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0007",
+        "facility_code": "WC",
+        "ssid_label": "DEMO-ZONE-7",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ZONES-0008",
+        "facility_code": "RENT",
+        "ssid_label": "DEMO-ZONE-8",
+        "coverage": "unverified_simulation",
+        "network_command": false,
+        "fictional": true
+      }
+    ],
+    "wifi_entitlements": [
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0001",
+        "guest_id": "CR-T-GUESTS-0089",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-06-06T14:00:00-04:00",
+        "end_at": "2027-06-07T14:00:00-04:00",
+        "state": "active_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0002",
+        "guest_id": "CR-T-GUESTS-0090",
+        "booking_id": "CR-T-BOOKINGS-0018",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-07-07T14:00:00-04:00",
+        "end_at": "2027-07-08T14:00:00-04:00",
+        "state": "expired_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0003",
+        "guest_id": "CR-T-GUESTS-0091",
+        "booking_id": "CR-T-BOOKINGS-0019",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-08-08T14:00:00-04:00",
+        "end_at": "2027-08-09T14:00:00-04:00",
+        "state": "revoked_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0004",
+        "guest_id": "CR-T-GUESTS-0092",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-09-09T14:00:00-04:00",
+        "end_at": "2027-09-10T14:00:00-04:00",
+        "state": "pending_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0005",
+        "guest_id": "CR-T-GUESTS-0093",
+        "booking_id": "CR-T-BOOKINGS-0021",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-06-10T14:00:00-04:00",
+        "end_at": "2027-06-11T14:00:00-04:00",
+        "state": "active_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0006",
+        "guest_id": "CR-T-GUESTS-0094",
+        "booking_id": "CR-T-BOOKINGS-0022",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-07-11T14:00:00-04:00",
+        "end_at": "2027-07-12T14:00:00-04:00",
+        "state": "expired_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0007",
+        "guest_id": "CR-T-GUESTS-0095",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-08-12T14:00:00-04:00",
+        "end_at": "2027-08-13T14:00:00-04:00",
+        "state": "revoked_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ENTITLEMENTS-0008",
+        "guest_id": "CR-T-GUESTS-0096",
+        "booking_id": "CR-T-BOOKINGS-0024",
+        "package_id": "CR-T-WIFI-PACKAGES-0001",
+        "start_at": "2027-09-13T14:00:00-04:00",
+        "end_at": "2027-09-14T14:00:00-04:00",
+        "state": "pending_demo",
+        "provider_activation": false,
+        "simulation": true,
+        "fictional": true
+      }
+    ],
+    "wifi_usage_attempts": [
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0001",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0001",
+        "attempt_at": "2027-06-06T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "allow_simulated",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0002",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0001",
+        "attempt_at": "2027-06-07T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0003",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0002",
+        "attempt_at": "2027-07-08T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "deny_state",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0004",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0002",
+        "attempt_at": "2027-07-08T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0005",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0003",
+        "attempt_at": "2027-08-08T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "deny_state",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0006",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0003",
+        "attempt_at": "2027-08-09T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0007",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0004",
+        "attempt_at": "2027-09-09T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "deny_state",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0008",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0004",
+        "attempt_at": "2027-09-10T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0009",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0005",
+        "attempt_at": "2027-06-10T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "allow_simulated",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0010",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0005",
+        "attempt_at": "2027-06-11T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0011",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0006",
+        "attempt_at": "2027-07-12T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "deny_state",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0012",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0006",
+        "attempt_at": "2027-07-12T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0013",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0007",
+        "attempt_at": "2027-08-12T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "deny_state",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0014",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0007",
+        "attempt_at": "2027-08-13T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0015",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0008",
+        "attempt_at": "2027-09-13T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-01",
+        "expected": "deny_state",
+        "executed": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WIFI-ATTEMPTS-0016",
+        "entitlement_id": "CR-T-WIFI-ENTITLEMENTS-0008",
+        "attempt_at": "2027-09-14T14:00:00-04:00",
+        "device_reference": "SIM-DEVICE-02",
+        "expected": "deny_expired_or_inactive",
+        "executed": false,
+        "fictional": true
+      }
+    ],
+    "rental_rates": [
+      {
+        "id": "CR-T-RENTAL-RATES-0001",
+        "name": "Kayak",
+        "asset_type": "watercraft",
+        "price_cents": 2500,
+        "deposit_cents": 5000,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0002",
+        "name": "Canoe",
+        "asset_type": "watercraft",
+        "price_cents": 3200,
+        "deposit_cents": 6000,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0003",
+        "name": "Pedal boat",
+        "asset_type": "watercraft",
+        "price_cents": 2800,
+        "deposit_cents": 5000,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0004",
+        "name": "Adult bicycle",
+        "asset_type": "other",
+        "price_cents": 1500,
+        "deposit_cents": 3000,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0005",
+        "name": "Child bicycle",
+        "asset_type": "other",
+        "price_cents": 1000,
+        "deposit_cents": 2500,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0006",
+        "name": "Golf cart",
+        "asset_type": "cart",
+        "price_cents": 5000,
+        "deposit_cents": 10000,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0007",
+        "name": "Fishing kit",
+        "asset_type": "other",
+        "price_cents": 900,
+        "deposit_cents": 1500,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-RATES-0008",
+        "name": "Camp games kit",
+        "asset_type": "other",
+        "price_cents": 800,
+        "deposit_cents": 1000,
+        "unit": "day",
+        "currency": "CAD",
+        "simulation": true,
+        "fictional": true
+      }
+    ],
+    "rental_assets": [
+      {
+        "id": "CR-T-RENTAL-ASSETS-0001",
+        "asset_code": "DEMO-RNT-001",
+        "name": "Kayak 1",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0001",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0002",
+        "asset_code": "DEMO-RNT-002",
+        "name": "Kayak 2",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0001",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0003",
+        "asset_code": "DEMO-RNT-003",
+        "name": "Kayak 3",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0001",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0004",
+        "asset_code": "DEMO-RNT-004",
+        "name": "Canoe 1",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0002",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0005",
+        "asset_code": "DEMO-RNT-005",
+        "name": "Canoe 2",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0002",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0006",
+        "asset_code": "DEMO-RNT-006",
+        "name": "Canoe 3",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0002",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0007",
+        "asset_code": "DEMO-RNT-007",
+        "name": "Pedal boat 1",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0003",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0008",
+        "asset_code": "DEMO-RNT-008",
+        "name": "Pedal boat 2",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0003",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0009",
+        "asset_code": "DEMO-RNT-009",
+        "name": "Pedal boat 3",
+        "asset_type": "watercraft",
+        "rate_id": "CR-T-RENTAL-RATES-0003",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0010",
+        "asset_code": "DEMO-RNT-010",
+        "name": "Adult bicycle 1",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0004",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0011",
+        "asset_code": "DEMO-RNT-011",
+        "name": "Adult bicycle 2",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0004",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0012",
+        "asset_code": "DEMO-RNT-012",
+        "name": "Adult bicycle 3",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0004",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0013",
+        "asset_code": "DEMO-RNT-013",
+        "name": "Child bicycle 1",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0005",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0014",
+        "asset_code": "DEMO-RNT-014",
+        "name": "Child bicycle 2",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0005",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0015",
+        "asset_code": "DEMO-RNT-015",
+        "name": "Child bicycle 3",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0005",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0016",
+        "asset_code": "DEMO-RNT-016",
+        "name": "Golf cart 1",
+        "asset_type": "cart",
+        "rate_id": "CR-T-RENTAL-RATES-0006",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0017",
+        "asset_code": "DEMO-RNT-017",
+        "name": "Golf cart 2",
+        "asset_type": "cart",
+        "rate_id": "CR-T-RENTAL-RATES-0006",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0018",
+        "asset_code": "DEMO-RNT-018",
+        "name": "Golf cart 3",
+        "asset_type": "cart",
+        "rate_id": "CR-T-RENTAL-RATES-0006",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0019",
+        "asset_code": "DEMO-RNT-019",
+        "name": "Fishing kit 1",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0007",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0020",
+        "asset_code": "DEMO-RNT-020",
+        "name": "Fishing kit 2",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0007",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0021",
+        "asset_code": "DEMO-RNT-021",
+        "name": "Fishing kit 3",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0007",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0022",
+        "asset_code": "DEMO-RNT-022",
+        "name": "Camp games kit 1",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0008",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0023",
+        "asset_code": "DEMO-RNT-023",
+        "name": "Camp games kit 2",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0008",
+        "facility_code": "RENT",
+        "state": "available_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-ASSETS-0024",
+        "asset_code": "DEMO-RNT-024",
+        "name": "Camp games kit 3",
+        "asset_type": "other",
+        "rate_id": "CR-T-RENTAL-RATES-0008",
+        "facility_code": "RENT",
+        "state": "maintenance_hold_demo",
+        "physical_safety_certified": false,
+        "fictional": true
+      }
+    ],
+    "rental_requests": [
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0001",
+        "guest_id": "CR-T-GUESTS-0089",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "asset_id": "CR-T-RENTAL-ASSETS-0001",
+        "rate_id": "CR-T-RENTAL-RATES-0001",
+        "pickup_at": "2027-06-06T15:00:00-04:00",
+        "return_at": "2027-06-06T18:00:00-04:00",
+        "state": "returned_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0002",
+        "guest_id": "CR-T-GUESTS-0090",
+        "booking_id": "CR-T-BOOKINGS-0018",
+        "asset_id": "CR-T-RENTAL-ASSETS-0004",
+        "rate_id": "CR-T-RENTAL-RATES-0002",
+        "pickup_at": "2027-07-07T15:00:00-04:00",
+        "return_at": "2027-07-07T18:00:00-04:00",
+        "state": "cancelled_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0003",
+        "guest_id": "CR-T-GUESTS-0091",
+        "booking_id": "CR-T-BOOKINGS-0019",
+        "asset_id": "CR-T-RENTAL-ASSETS-0007",
+        "rate_id": "CR-T-RENTAL-RATES-0003",
+        "pickup_at": "2027-08-08T15:00:00-04:00",
+        "return_at": "2027-08-08T18:00:00-04:00",
+        "state": "reserved_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0004",
+        "guest_id": "CR-T-GUESTS-0092",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "asset_id": "CR-T-RENTAL-ASSETS-0010",
+        "rate_id": "CR-T-RENTAL-RATES-0004",
+        "pickup_at": "2027-09-09T15:00:00-04:00",
+        "return_at": "2027-09-09T18:00:00-04:00",
+        "state": "requested_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0005",
+        "guest_id": "CR-T-GUESTS-0093",
+        "booking_id": "CR-T-BOOKINGS-0021",
+        "asset_id": "CR-T-RENTAL-ASSETS-0013",
+        "rate_id": "CR-T-RENTAL-RATES-0005",
+        "pickup_at": "2027-06-10T15:00:00-04:00",
+        "return_at": "2027-06-10T18:00:00-04:00",
+        "state": "returned_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0006",
+        "guest_id": "CR-T-GUESTS-0094",
+        "booking_id": "CR-T-BOOKINGS-0022",
+        "asset_id": "CR-T-RENTAL-ASSETS-0016",
+        "rate_id": "CR-T-RENTAL-RATES-0006",
+        "pickup_at": "2027-07-11T15:00:00-04:00",
+        "return_at": "2027-07-11T18:00:00-04:00",
+        "state": "cancelled_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0007",
+        "guest_id": "CR-T-GUESTS-0095",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "asset_id": "CR-T-RENTAL-ASSETS-0019",
+        "rate_id": "CR-T-RENTAL-RATES-0007",
+        "pickup_at": "2027-08-12T15:00:00-04:00",
+        "return_at": "2027-08-12T18:00:00-04:00",
+        "state": "reserved_demo",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-REQUESTS-0008",
+        "guest_id": "CR-T-GUESTS-0096",
+        "booking_id": "CR-T-BOOKINGS-0024",
+        "asset_id": "CR-T-RENTAL-ASSETS-0022",
+        "rate_id": "CR-T-RENTAL-RATES-0008",
+        "pickup_at": "2027-09-13T15:00:00-04:00",
+        "return_at": "2027-09-13T18:00:00-04:00",
+        "state": "requested_demo",
+        "simulation": true,
+        "fictional": true
+      }
+    ],
+    "rental_custody": [
+      {
+        "id": "CR-T-RENTAL-CUSTODY-0001",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0001",
+        "event": "pickup",
+        "at": "2027-06-06T15:00:00-04:00",
+        "condition": "simulated_checklist_pass",
+        "physical_handover": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-CUSTODY-0002",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0001",
+        "event": "return",
+        "at": "2027-06-06T18:00:00-04:00",
+        "condition": "returned_clean_demo",
+        "physical_handover": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-CUSTODY-0003",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0005",
+        "event": "pickup",
+        "at": "2027-06-10T15:00:00-04:00",
+        "condition": "simulated_checklist_pass",
+        "physical_handover": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-CUSTODY-0004",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0005",
+        "event": "return",
+        "at": "2027-06-10T18:00:00-04:00",
+        "condition": "damage_review_demo",
+        "physical_handover": false,
+        "fictional": true
+      }
+    ],
+    "rental_finance": [
+      {
+        "id": "CR-T-RENTAL-FINANCE-0001",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0001",
+        "kind": "deposit_hold_simulated",
+        "amount_cents": 5000,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0002",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0001",
+        "kind": "deposit_release_simulated",
+        "amount_cents": 5000,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0003",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0002",
+        "kind": "deposit_hold_simulated",
+        "amount_cents": 6000,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0004",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0002",
+        "kind": "deposit_release_simulated",
+        "amount_cents": 6000,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0005",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0005",
+        "kind": "deposit_hold_simulated",
+        "amount_cents": 2500,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0006",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0005",
+        "kind": "deposit_release_simulated",
+        "amount_cents": 2500,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0007",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0006",
+        "kind": "deposit_hold_simulated",
+        "amount_cents": 10000,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RENTAL-FINANCE-0008",
+        "rental_id": "CR-T-RENTAL-REQUESTS-0006",
+        "kind": "deposit_release_simulated",
+        "amount_cents": 10000,
+        "currency": "CAD",
+        "real_charge": false,
+        "fictional": true
+      }
+    ],
+    "recreation_events": [
+      {
+        "id": "CR-T-RECREATION-EVENTS-0001",
+        "name": "Family movie",
+        "facility_code": "AMP-O",
+        "capacity": 30,
+        "start_at": "2027-06-06T16:00:00-04:00",
+        "end_at": "2027-06-06T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0001",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0002",
+        "name": "Arcade challenge",
+        "facility_code": "ARCADE",
+        "capacity": 12,
+        "start_at": "2027-07-07T16:00:00-04:00",
+        "end_at": "2027-07-07T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0002",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0003",
+        "name": "Baseball practice",
+        "facility_code": "BALL",
+        "capacity": 16,
+        "start_at": "2027-08-08T16:00:00-04:00",
+        "end_at": "2027-08-08T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0003",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0004",
+        "name": "Craft hour",
+        "facility_code": "AMP-I",
+        "capacity": 10,
+        "start_at": "2027-09-09T16:00:00-04:00",
+        "end_at": "2027-09-09T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0004",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0005",
+        "name": "Shuffleboard",
+        "facility_code": "ADULT",
+        "capacity": 8,
+        "start_at": "2027-06-10T16:00:00-04:00",
+        "end_at": "2027-06-10T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0005",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0006",
+        "name": "Nature talk",
+        "facility_code": "AMP-O",
+        "capacity": 20,
+        "start_at": "2027-07-11T16:00:00-04:00",
+        "end_at": "2027-07-11T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0006",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0007",
+        "name": "Rainy day games",
+        "facility_code": "AMP-I",
+        "capacity": 12,
+        "start_at": "2027-08-12T16:00:00-04:00",
+        "end_at": "2027-08-12T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0007",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-RECREATION-EVENTS-0008",
+        "name": "Camp trivia",
+        "facility_code": "ARCADE",
+        "capacity": 10,
+        "start_at": "2027-09-13T16:00:00-04:00",
+        "end_at": "2027-09-13T17:00:00-04:00",
+        "state": "cancelled_demo",
+        "publication": "private_test_only",
+        "staff_id": "CR-T-EMPLOYEES-0001",
+        "fictional": true
+      }
+    ],
+    "event_registrations": [
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0001",
+        "event_id": "CR-T-RECREATION-EVENTS-0001",
+        "guest_id": "CR-T-GUESTS-0089",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "party_size": 2,
+        "state": "confirmed_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0002",
+        "event_id": "CR-T-RECREATION-EVENTS-0002",
+        "guest_id": "CR-T-GUESTS-0090",
+        "booking_id": "CR-T-BOOKINGS-0018",
+        "party_size": 2,
+        "state": "confirmed_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0003",
+        "event_id": "CR-T-RECREATION-EVENTS-0003",
+        "guest_id": "CR-T-GUESTS-0091",
+        "booking_id": "CR-T-BOOKINGS-0019",
+        "party_size": 2,
+        "state": "confirmed_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0004",
+        "event_id": "CR-T-RECREATION-EVENTS-0004",
+        "guest_id": "CR-T-GUESTS-0092",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "party_size": 2,
+        "state": "confirmed_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0005",
+        "event_id": "CR-T-RECREATION-EVENTS-0005",
+        "guest_id": "CR-T-GUESTS-0093",
+        "booking_id": "CR-T-BOOKINGS-0021",
+        "party_size": 2,
+        "state": "confirmed_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0006",
+        "event_id": "CR-T-RECREATION-EVENTS-0006",
+        "guest_id": "CR-T-GUESTS-0094",
+        "booking_id": "CR-T-BOOKINGS-0022",
+        "party_size": 2,
+        "state": "confirmed_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0007",
+        "event_id": "CR-T-RECREATION-EVENTS-0007",
+        "guest_id": "CR-T-GUESTS-0095",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "party_size": 2,
+        "state": "waitlist_demo",
+        "real_notification": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-REGISTRATIONS-0008",
+        "event_id": "CR-T-RECREATION-EVENTS-0008",
+        "guest_id": "CR-T-GUESTS-0096",
+        "booking_id": "CR-T-BOOKINGS-0024",
+        "party_size": 2,
+        "state": "cancelled_demo",
+        "real_notification": false,
+        "fictional": true
+      }
+    ],
+    "facility_reservations": [
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0001",
+        "event_id": "CR-T-RECREATION-EVENTS-0001",
+        "facility_code": "AMP-O",
+        "start_at": "2027-06-06T16:00:00-04:00",
+        "end_at": "2027-06-06T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0002",
+        "event_id": "CR-T-RECREATION-EVENTS-0002",
+        "facility_code": "ARCADE",
+        "start_at": "2027-07-07T16:00:00-04:00",
+        "end_at": "2027-07-07T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0003",
+        "event_id": "CR-T-RECREATION-EVENTS-0003",
+        "facility_code": "BALL",
+        "start_at": "2027-08-08T16:00:00-04:00",
+        "end_at": "2027-08-08T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0004",
+        "event_id": "CR-T-RECREATION-EVENTS-0004",
+        "facility_code": "AMP-I",
+        "start_at": "2027-09-09T16:00:00-04:00",
+        "end_at": "2027-09-09T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0005",
+        "event_id": "CR-T-RECREATION-EVENTS-0005",
+        "facility_code": "ADULT",
+        "start_at": "2027-06-10T16:00:00-04:00",
+        "end_at": "2027-06-10T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0006",
+        "event_id": "CR-T-RECREATION-EVENTS-0006",
+        "facility_code": "AMP-O",
+        "start_at": "2027-07-11T16:00:00-04:00",
+        "end_at": "2027-07-11T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0007",
+        "event_id": "CR-T-RECREATION-EVENTS-0007",
+        "facility_code": "AMP-I",
+        "start_at": "2027-08-12T16:00:00-04:00",
+        "end_at": "2027-08-12T17:00:00-04:00",
+        "state": "scheduled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-FACILITY-RESERVATIONS-0008",
+        "event_id": "CR-T-RECREATION-EVENTS-0008",
+        "facility_code": "ARCADE",
+        "start_at": "2027-09-13T16:00:00-04:00",
+        "end_at": "2027-09-13T17:00:00-04:00",
+        "state": "cancelled_demo",
+        "publication": "private_test_only",
+        "fictional": true
+      }
+    ],
+    "event_staff_assignments": [
+      {
+        "id": "CR-T-EVENT-STAFF-0001",
+        "event_id": "CR-T-RECREATION-EVENTS-0001",
+        "employee_id": "CR-T-EMPLOYEES-0001",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-06-06T15:30:00-04:00",
+        "shift_end": "2027-06-06T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0002",
+        "event_id": "CR-T-RECREATION-EVENTS-0002",
+        "employee_id": "CR-T-EMPLOYEES-0002",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-07-07T15:30:00-04:00",
+        "shift_end": "2027-07-07T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0003",
+        "event_id": "CR-T-RECREATION-EVENTS-0003",
+        "employee_id": "CR-T-EMPLOYEES-0003",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-08-08T15:30:00-04:00",
+        "shift_end": "2027-08-08T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0004",
+        "event_id": "CR-T-RECREATION-EVENTS-0004",
+        "employee_id": "CR-T-EMPLOYEES-0004",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-09-09T15:30:00-04:00",
+        "shift_end": "2027-09-09T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0005",
+        "event_id": "CR-T-RECREATION-EVENTS-0005",
+        "employee_id": "CR-T-EMPLOYEES-0005",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-06-10T15:30:00-04:00",
+        "shift_end": "2027-06-10T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0006",
+        "event_id": "CR-T-RECREATION-EVENTS-0006",
+        "employee_id": "CR-T-EMPLOYEES-0006",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-07-11T15:30:00-04:00",
+        "shift_end": "2027-07-11T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0007",
+        "event_id": "CR-T-RECREATION-EVENTS-0007",
+        "employee_id": "CR-T-EMPLOYEES-0007",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-08-12T15:30:00-04:00",
+        "shift_end": "2027-08-12T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-EVENT-STAFF-0008",
+        "event_id": "CR-T-RECREATION-EVENTS-0008",
+        "employee_id": "CR-T-EMPLOYEES-0001",
+        "role": "fictional_event_coordinator",
+        "shift_start": "2027-09-13T15:30:00-04:00",
+        "shift_end": "2027-09-13T17:30:00-04:00",
+        "certified": false,
+        "fictional": true
+      }
+    ],
+    "arcade_addons": [
+      {
+        "id": "CR-T-ARCADE-ADDONS-0001",
+        "name": "Token pack",
+        "facility_code": "ARCADE",
+        "price_cents": 1000,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-ARCADE-ADDONS-0002",
+        "name": "Game hour",
+        "facility_code": "ARCADE",
+        "price_cents": 800,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-ARCADE-ADDONS-0003",
+        "name": "Party package",
+        "facility_code": "ARCADE",
+        "price_cents": 2500,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-ARCADE-ADDONS-0004",
+        "name": "Arcade credit",
+        "facility_code": "ARCADE",
+        "price_cents": 500,
+        "existing_catalogue_id": "CR-T-SERVICE-CATALOGUE-0010",
+        "simulation": true,
+        "fictional": true
+      }
+    ],
+    "test_scenarios": [
+      {
+        "id": "CR-T-304-305-SCENARIOS-0001",
+        "build": "304",
+        "name": "Expired Wi-Fi entitlement",
+        "expected_result": "deny access at exact expiry",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0002",
+        "build": "304",
+        "name": "Revoked Wi-Fi entitlement",
+        "expected_result": "deny before expiry",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0003",
+        "build": "304",
+        "name": "Wi-Fi device limit",
+        "expected_result": "third device denied for two-device package",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0004",
+        "build": "304",
+        "name": "Cross-tenant entitlement lookup",
+        "expected_result": "deny without disclosure",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0005",
+        "build": "304",
+        "name": "Concurrent same asset rental",
+        "expected_result": "one accepted and one conflict",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0006",
+        "build": "304",
+        "name": "Maintenance-held rental asset",
+        "expected_result": "reject reservation",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0007",
+        "build": "304",
+        "name": "Return after booking departure",
+        "expected_result": "reject request",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0008",
+        "build": "304",
+        "name": "Pickup or return replay",
+        "expected_result": "one custody event only",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0009",
+        "build": "304",
+        "name": "Damage review",
+        "expected_result": "hold simulated deposit for review",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0010",
+        "build": "304",
+        "name": "Cancellation refund replay",
+        "expected_result": "one simulated release",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0011",
+        "build": "304",
+        "name": "Rental versus supervised session",
+        "expected_result": "reject conflicting asset window in either order",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0012",
+        "build": "305",
+        "name": "Last event capacity race",
+        "expected_result": "one accepted and other waitlisted or denied",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0013",
+        "build": "305",
+        "name": "Overlapping exclusive facility reservation",
+        "expected_result": "reject conflict",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0014",
+        "build": "305",
+        "name": "Closure overlap at pool P1",
+        "expected_result": "reject 2027-08-13 10:00 local",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0015",
+        "build": "305",
+        "name": "Cancellation of event",
+        "expected_result": "cancel linked reservation and registration once",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0016",
+        "build": "305",
+        "name": "Waitlist promotion",
+        "expected_result": "capacity respected and no external send",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0017",
+        "build": "305",
+        "name": "Accessibility and staff availability",
+        "expected_result": "show requirement and block unsupported assignment",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0018",
+        "build": "305",
+        "name": "Cross-tenant event registration",
+        "expected_result": "deny without disclosure",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0019",
+        "build": "305",
+        "name": "Guest outside stay dates",
+        "expected_result": "reject registration",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0020",
+        "build": "305",
+        "name": "Concurrent staff assignment",
+        "expected_result": "reject overlapping staff duty",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0021",
+        "build": "301",
+        "name": "Cabin checkout independent of cleaning",
+        "expected_result": "checkout succeeds; turnover remains planned",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0022",
+        "build": "301",
+        "name": "Damage or missing inventory",
+        "expected_result": "hold turnover release pending review",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0023",
+        "build": "302",
+        "name": "Last item stock race",
+        "expected_result": "one stock decrement only",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0024",
+        "build": "302",
+        "name": "Out-of-stock cart",
+        "expected_result": "reject unavailable quantity",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0025",
+        "build": "302",
+        "name": "Delivery cancellation",
+        "expected_result": "no actual dispatch, reconcile simulated folio",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0026",
+        "build": "303",
+        "name": "Wrong-site waste sticker",
+        "expected_result": "reject without consuming tag",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0027",
+        "build": "303",
+        "name": "Free pickup mode",
+        "expected_result": "never require paid sticker",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      },
+      {
+        "id": "CR-T-304-305-SCENARIOS-0028",
+        "build": "303",
+        "name": "Repeated paid redemption",
+        "expected_result": "exactly one redemption",
+        "state": "not_run",
+        "execution": "isolated_test_only",
+        "fictional": true
+      }
+    ],
+    "cabin_turnover_plans": [
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0001",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "site_code": "C01",
+        "scheduled_at": "2027-06-09T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0020",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0002",
+        "booking_id": "CR-T-BOOKINGS-0018",
+        "site_code": "C02",
+        "scheduled_at": "2027-07-11T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0021",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0003",
+        "booking_id": "CR-T-BOOKINGS-0019",
+        "site_code": "C03",
+        "scheduled_at": "2027-08-13T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0022",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0004",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "site_code": "C04",
+        "scheduled_at": "2027-09-15T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0023",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0005",
+        "booking_id": "CR-T-BOOKINGS-0021",
+        "site_code": "C05",
+        "scheduled_at": "2027-06-12T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0020",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0006",
+        "booking_id": "CR-T-BOOKINGS-0022",
+        "site_code": "C06",
+        "scheduled_at": "2027-07-14T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0021",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0007",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "site_code": "C08",
+        "scheduled_at": "2027-08-16T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0022",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-TURNOVERS-0008",
+        "booking_id": "CR-T-BOOKINGS-0024",
+        "site_code": "C09",
+        "scheduled_at": "2027-09-18T11:00:00-04:00",
+        "employee_id": "CR-T-EMPLOYEES-0023",
+        "state": "planned_demo",
+        "physical_inspection": false,
+        "fictional": true
+      }
+    ],
+    "cabin_turnover_checklist": [
+      {
+        "id": "CR-T-CABIN-CHECKS-0001",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0001",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0002",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0001",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0003",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0001",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0004",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0001",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0005",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0001",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0006",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0002",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0007",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0002",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0008",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0002",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0009",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0002",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0010",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0002",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0011",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0003",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0012",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0003",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0013",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0003",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0014",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0003",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0015",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0003",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0016",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0004",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0017",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0004",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0018",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0004",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0019",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0004",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0020",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0004",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0021",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0005",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0022",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0005",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0023",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0005",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0024",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0005",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0025",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0005",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0026",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0006",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0027",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0006",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0028",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0006",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0029",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0006",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0030",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0006",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0031",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0007",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0032",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0007",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0033",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0007",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0034",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0007",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0035",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0007",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0036",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0008",
+        "check": "linen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0037",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0008",
+        "check": "bathroom",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0038",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0008",
+        "check": "kitchen",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0039",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0008",
+        "check": "inventory",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-CABIN-CHECKS-0040",
+        "turnover_id": "CR-T-CABIN-TURNOVERS-0008",
+        "check": "damage_review",
+        "state": "not_run",
+        "physical_inspection": false,
+        "fictional": true
+      }
+    ],
+    "store_stock_examples": [
+      {
+        "id": "CR-T-STORE-STOCK-0001",
+        "sku": "WOOD-BUNDLE",
+        "existing_catalogue_id": "CR-T-SERVICE-CATALOGUE-0001",
+        "price_cents": 800,
+        "on_hand": 35,
+        "facility_code": "STORE",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-STOCK-0002",
+        "sku": "ICE-BAG",
+        "existing_catalogue_id": "CR-T-SERVICE-CATALOGUE-0003",
+        "price_cents": 400,
+        "on_hand": 20,
+        "facility_code": "STORE",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-STOCK-0003",
+        "sku": "GARBAGE-STICKER",
+        "existing_catalogue_id": "CR-T-SERVICE-CATALOGUE-0002",
+        "price_cents": 300,
+        "on_hand": 50,
+        "facility_code": "STORE",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-STOCK-0004",
+        "sku": "DRINK-SIM",
+        "existing_catalogue_id": null,
+        "price_cents": 250,
+        "on_hand": 24,
+        "facility_code": "STORE",
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-STOCK-0005",
+        "sku": "SNACK-SIM",
+        "existing_catalogue_id": null,
+        "price_cents": 350,
+        "on_hand": 0,
+        "facility_code": "STORE",
+        "simulation": true,
+        "fictional": true
+      }
+    ],
+    "store_cart_examples": [
+      {
+        "id": "CR-T-STORE-CARTS-0001",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "guest_id": "CR-T-GUESTS-0089",
+        "stock_id": "CR-T-STORE-STOCK-0001",
+        "quantity": 1,
+        "state": "draft_demo",
+        "delivery_method": "site_delivery",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0002",
+        "booking_id": "CR-T-BOOKINGS-0018",
+        "guest_id": "CR-T-GUESTS-0090",
+        "stock_id": "CR-T-STORE-STOCK-0002",
+        "quantity": 1,
+        "state": "submitted_demo",
+        "delivery_method": "pickup",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0003",
+        "booking_id": "CR-T-BOOKINGS-0019",
+        "guest_id": "CR-T-GUESTS-0091",
+        "stock_id": "CR-T-STORE-STOCK-0003",
+        "quantity": 1,
+        "state": "cancelled_demo",
+        "delivery_method": "site_delivery",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0004",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "guest_id": "CR-T-GUESTS-0092",
+        "stock_id": "CR-T-STORE-STOCK-0004",
+        "quantity": 1,
+        "state": "review_demo",
+        "delivery_method": "pickup",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0005",
+        "booking_id": "CR-T-BOOKINGS-0021",
+        "guest_id": "CR-T-GUESTS-0093",
+        "stock_id": "CR-T-STORE-STOCK-0001",
+        "quantity": 1,
+        "state": "draft_demo",
+        "delivery_method": "site_delivery",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0006",
+        "booking_id": "CR-T-BOOKINGS-0022",
+        "guest_id": "CR-T-GUESTS-0094",
+        "stock_id": "CR-T-STORE-STOCK-0002",
+        "quantity": 1,
+        "state": "submitted_demo",
+        "delivery_method": "pickup",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0007",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "guest_id": "CR-T-GUESTS-0095",
+        "stock_id": "CR-T-STORE-STOCK-0003",
+        "quantity": 1,
+        "state": "cancelled_demo",
+        "delivery_method": "site_delivery",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-STORE-CARTS-0008",
+        "booking_id": "CR-T-BOOKINGS-0024",
+        "guest_id": "CR-T-GUESTS-0096",
+        "stock_id": "CR-T-STORE-STOCK-0004",
+        "quantity": 1,
+        "state": "review_demo",
+        "delivery_method": "pickup",
+        "simulation": true,
+        "real_charge": false,
+        "fictional": true
+      }
+    ],
+    "garbage_policy_examples": [
+      {
+        "id": "CR-T-WASTE-POLICY-0001",
+        "stream": "garbage",
+        "service_mode": "paid_on_demand",
+        "fee_cents": 300,
+        "weekday": null,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-POLICY-0002",
+        "stream": "recycling",
+        "service_mode": "included_site_pickup",
+        "fee_cents": 0,
+        "weekday": null,
+        "simulation": true,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-POLICY-0003",
+        "stream": "organics",
+        "service_mode": "scheduled_site_pickup",
+        "fee_cents": 0,
+        "weekday": 2,
+        "simulation": true,
+        "fictional": true
+      }
+    ],
+    "garbage_pickup_examples": [
+      {
+        "id": "CR-T-WASTE-PICKUPS-0001",
+        "site_code": "C01",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "guest_id": "CR-T-GUESTS-0089",
+        "policy_id": "CR-T-WASTE-POLICY-0001",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0002",
+        "site_code": "C02",
+        "booking_id": "CR-T-BOOKINGS-0018",
+        "guest_id": "CR-T-GUESTS-0090",
+        "policy_id": "CR-T-WASTE-POLICY-0002",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0003",
+        "site_code": "C03",
+        "booking_id": "CR-T-BOOKINGS-0019",
+        "guest_id": "CR-T-GUESTS-0091",
+        "policy_id": "CR-T-WASTE-POLICY-0003",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0004",
+        "site_code": "C04",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "guest_id": "CR-T-GUESTS-0092",
+        "policy_id": "CR-T-WASTE-POLICY-0001",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0005",
+        "site_code": "C05",
+        "booking_id": "CR-T-BOOKINGS-0021",
+        "guest_id": "CR-T-GUESTS-0093",
+        "policy_id": "CR-T-WASTE-POLICY-0002",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0006",
+        "site_code": "C06",
+        "booking_id": "CR-T-BOOKINGS-0022",
+        "guest_id": "CR-T-GUESTS-0094",
+        "policy_id": "CR-T-WASTE-POLICY-0003",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0007",
+        "site_code": "C08",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "guest_id": "CR-T-GUESTS-0095",
+        "policy_id": "CR-T-WASTE-POLICY-0001",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-PICKUPS-0008",
+        "site_code": "C09",
+        "booking_id": "CR-T-BOOKINGS-0024",
+        "guest_id": "CR-T-GUESTS-0096",
+        "policy_id": "CR-T-WASTE-POLICY-0002",
+        "state": "requested_demo",
+        "real_dispatch": false,
+        "fictional": true
+      }
+    ],
+    "garbage_tag_examples": [
+      {
+        "id": "CR-T-WASTE-TAGS-0001",
+        "pickup_id": "CR-T-WASTE-PICKUPS-0001",
+        "site_code": "C01",
+        "booking_id": "CR-T-BOOKINGS-0017",
+        "stream": "garbage",
+        "price_cents": 300,
+        "receipt_reference": "SIM-ONLY-1",
+        "state": "unredeemed_demo",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-TAGS-0002",
+        "pickup_id": "CR-T-WASTE-PICKUPS-0004",
+        "site_code": "C04",
+        "booking_id": "CR-T-BOOKINGS-0020",
+        "stream": "garbage",
+        "price_cents": 300,
+        "receipt_reference": "SIM-ONLY-2",
+        "state": "unredeemed_demo",
+        "real_charge": false,
+        "fictional": true
+      },
+      {
+        "id": "CR-T-WASTE-TAGS-0003",
+        "pickup_id": "CR-T-WASTE-PICKUPS-0007",
+        "site_code": "C08",
+        "booking_id": "CR-T-BOOKINGS-0023",
+        "stream": "garbage",
+        "price_cents": 300,
+        "receipt_reference": "SIM-ONLY-3",
+        "state": "unredeemed_demo",
+        "real_charge": false,
+        "fictional": true
+      }
+    ]
+  },
+  "counts": {
+    "wifi_packages": 4,
+    "wifi_zones": 8,
+    "wifi_entitlements": 8,
+    "wifi_usage_attempts": 16,
+    "rental_rates": 8,
+    "rental_assets": 24,
+    "rental_requests": 8,
+    "rental_custody": 4,
+    "rental_finance": 8,
+    "recreation_events": 8,
+    "event_registrations": 8,
+    "facility_reservations": 8,
+    "event_staff_assignments": 8,
+    "arcade_addons": 4,
+    "test_scenarios": 28,
+    "cabin_turnover_plans": 8,
+    "cabin_turnover_checklist": 40,
+    "store_stock_examples": 5,
+    "store_cart_examples": 8,
+    "garbage_policy_examples": 3,
+    "garbage_pickup_examples": 8,
+    "garbage_tag_examples": 3
+  },
+  "total_rows": 227
+}
