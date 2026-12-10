@@ -16,7 +16,10 @@ test("private operational import refuses unapproved or changed payloads", () => 
 
 test("fixture native identities are stable and distinct", () => {
   const guest = fixtureUuid293("CR-T-GUESTS-0001");
-  assert.match(guest, /^[a-f0-9]{8}-[a-f0-9]{4}-5[a-f0-9]{3}-a[a-f0-9]{3}-[a-f0-9]{12}$/u);
+  assert.match(
+    guest,
+    /^[a-f0-9]{8}-[a-f0-9]{4}-5[a-f0-9]{3}-a[a-f0-9]{3}-[a-f0-9]{12}$/u,
+  );
   assert.equal(guest, fixtureUuid293("CR-T-GUESTS-0001"));
   assert.notEqual(guest, fixtureUuid293("CR-T-GUEST-VEHICLE-PROFILES-0001"));
 });
