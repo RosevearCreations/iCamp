@@ -249,6 +249,8 @@ export default async function ManageRecreationPage({
           <h1>Recreation schedule & request review</h1>
           <p className="hero-panel__lead">
             Publish source-backed event times and optional request capacity.
+            Scheduled events at the same named venue cannot overlap. Resolve
+            active requests before changing the venue, times or cancelling.
             Requests consume provisional places and remain separate from
             booking, payment, ticketing, SMS, gate access and admission.
           </p>
