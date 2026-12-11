@@ -48,6 +48,11 @@ export default async function CampRosevearImportPage({
         <section className="content-panel">
           <h2>Original private map projection</h2>
           <p>
+            <Link href="/workspaces/management/campgrounds/camp-rosevear-map">
+              Open the private shared-coordinate map preview
+            </Link>
+          </p>
+          <p>
             Upload the exact original overhead.webp in Map Management and make
             its version active, but do not publish it. This action imports 364
             polygons and 664 fictional utility positions atomically. It never
