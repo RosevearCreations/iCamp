@@ -54,7 +54,9 @@ test("305A event writes serialize and check tenant-scoped venue overlap", () => 
   const rowLock = save.indexOf("for update");
   const overlap = save.indexOf("and start_time < $6::time");
   const write = save.indexOf("const saved = before");
-  assert.ok(lock >= 0 && lock < rowLock && rowLock < overlap && overlap < write);
+  assert.ok(
+    lock >= 0 && lock < rowLock && rowLock < overlap && overlap < write,
+  );
   assert.match(save, /organization_id=\$1 and campground_id=\$2/u);
   assert.match(save, /status='scheduled'/u);
   assert.match(save, /end_time > \$5::time/u);
