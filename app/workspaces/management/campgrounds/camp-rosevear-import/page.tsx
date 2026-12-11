@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { requireStaff } from "@/lib/auth/current-session";
 import { authorizeFolder293 } from "@/lib/build293/folder-import.mjs";
+import { readOperationalGuestReceipt293 } from "@/lib/build293/operational-guests.mjs";
 import { FolderImport } from "./folder-import";
 import { BlueprintImport } from "./blueprint-import";
 import { projectPrivateMapAction } from "./map-actions";
@@ -25,6 +26,9 @@ export default async function CampRosevearImportPage({
   const params = await searchParams;
   const session = await requireStaff(path);
   if (!(await authorizeFolder293(session))) redirect("/auth/not-authorized");
+  const guestReceipt = await readOperationalGuestReceipt293(session).catch(
+    () => null,
+  );
   return (
     <AppShell>
       <div className="page-stack">
@@ -73,16 +77,24 @@ export default async function CampRosevearImportPage({
             saved vehicle descriptions. No guest accounts, contact delivery,
             public activation or vehicle registrations are created.
           </p>
-          <form action={importOperationalGuestsAction}>
-            <label>
-              Approved guest fixture JSON
-              <input name="guestFile" type="file" accept=".json" required />
-            </label>
-            <button type="submit">Import private fictional guests</button>
-          </form>
-          {params.guests === "imported" ? (
-            <p role="status">96 guests and 96 vehicle descriptions verified.</p>
-          ) : params.guests === "review" ? (
+          {guestReceipt?.complete ? (
+            <p role="status">
+              Import complete: {guestReceipt.guests} guests,{" "}
+              {guestReceipt.vehicles} vehicle descriptions and{" "}
+              {guestReceipt.events} recorded import events. No upload needed.
+            </p>
+          ) : (
+            <form action={importOperationalGuestsAction}>
+              <label>
+                Approved guest fixture JSON
+                <input name="guestFile" type="file" accept=".json" required />
+              </label>
+              <button type="submit">Import private fictional guests</button>
+            </form>
+          )}
+          {!guestReceipt?.complete && params.guests === "imported" ? (
+            <p role="status">Import submitted. Refresh to verify the receipt.</p>
+          ) : !guestReceipt?.complete && params.guests === "review" ? (
             <p role="alert">
               Import not completed. Check the exact file and permissions.
               Existing records are not overwritten.
