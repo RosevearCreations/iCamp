@@ -27,14 +27,14 @@ export default async function CampRosevearMapPage() {
           <p>
             Both design views use identical original road and site coordinates.
             The terrain preview is simulated schematic artwork, not drone
-            photography or a certified survey. Gallery photographs are
-            fictional illustrations associated with the selected record.
+            photography or a certified survey. Gallery photographs are fictional
+            illustrations associated with the selected record.
           </p>
           <p>
             {data.approvedEntities} source-matched gallery entities.{" "}
-            {data.hiddenEntities} restricted by layer permissions.
-            Four legacy facilities await explicit geometry reconciliation.
-            No publication, map binding or booking changes.
+            {data.hiddenEntities} restricted by layer permissions. Four legacy
+            facilities await explicit geometry reconciliation. No publication,
+            map binding or booking changes.
           </p>
           <CanonicalMap scene={data} />
           <Link href="/workspaces/management/campgrounds/camp-rosevear-import">
