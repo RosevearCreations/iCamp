@@ -93,7 +93,9 @@ export default async function CampRosevearImportPage({
             </form>
           )}
           {!guestReceipt?.complete && params.guests === "imported" ? (
-            <p role="status">Import submitted. Refresh to verify the receipt.</p>
+            <p role="status">
+              Import submitted. Refresh to verify the receipt.
+            </p>
           ) : !guestReceipt?.complete && params.guests === "review" ? (
             <p role="alert">
               Import not completed. Check the exact file and permissions.
