@@ -77,3 +77,11 @@ export function reviewRecreationRequest(input: {
   requestId: string;
   decision: string;
 }): Promise<void>;
+
+export function listRecreationFacilities305(input: {
+  userId: string;
+  campgroundId: string;
+}): Promise<{
+  installed: boolean;
+  facilities: { id: string; code: string; name: string; available: boolean }[];
+}>;
