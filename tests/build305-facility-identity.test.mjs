@@ -27,6 +27,11 @@ test("305B facility identity is checked and carried into event saves", () => {
     /a\.id=\$1 and a\.organization_id=\$2 and a\.campground_id=\$3/u,
   );
   assert.match(code, /facility_asset_id=\$19/u);
+  assert.match(code, /facilityCode = facility.code/u);
+  assert.match(
+    code,
+    /lower\(trim\(location_name\)\)=lower\(trim\(\$9::text\)\)/u,
+  );
   assert.match(
     code,
     /Resolve active event requests before changing the facility/u,
