@@ -5,6 +5,7 @@ export interface CanonicalMapEntity293 {
   code: string;
   kind: string;
   name: string;
+  photos: { perspective: string; mediaId: string }[];
   polygon: Point[];
   pad: Point[];
   center: Point;
