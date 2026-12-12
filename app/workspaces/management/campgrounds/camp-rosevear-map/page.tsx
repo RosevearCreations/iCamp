@@ -23,7 +23,7 @@ export default async function CampRosevearMapPage() {
     <AppShell>
       <div className="page-stack">
         <section className="content-panel">
-          <h1>Camp Rosevear — private blueprint map</h1>
+          <h1>Camp Rosevear — map redesign</h1>
           <p>
             Both design views use identical original road and site coordinates.
             The terrain preview is simulated schematic artwork, not drone
