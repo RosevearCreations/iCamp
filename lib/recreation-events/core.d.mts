@@ -5,6 +5,7 @@ export interface RecreationEventInput {
   title?: unknown;
   description?: unknown;
   locationName?: unknown;
+  facilityAssetId?: unknown;
   eventDate?: unknown;
   startTime?: unknown;
   endTime?: unknown;
@@ -26,6 +27,7 @@ export interface RecreationEvent {
   title: string;
   description: string;
   locationName: string;
+  facilityAssetId?: string | null;
   eventDate: string;
   startTime: string;
   endTime: string;

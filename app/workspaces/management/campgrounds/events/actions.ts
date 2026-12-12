@@ -34,6 +34,7 @@ export async function saveRecreationEventAction(form: FormData) {
         description: field(form, "description"),
         category: field(form, "category"),
         locationName: field(form, "locationName"),
+        facilityAssetId: field(form, "facilityAssetId"),
         eventDate: field(form, "eventDate"),
         startTime: field(form, "startTime"),
         endTime: field(form, "endTime"),
