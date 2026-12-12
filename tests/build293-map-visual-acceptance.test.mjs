@@ -10,7 +10,10 @@ test("rejected map is diagnostic only and selected gallery uses linked IDs", () 
     ),
     "utf8",
   );
-  assert.match(ui, /\[showDiagnostic, setShowDiagnostic\] = useState\(false\)/u);
+  assert.match(
+    ui,
+    /\[showDiagnostic, setShowDiagnostic\] = useState\(false\)/u,
+  );
   assert.match(ui, /entity\.photos\.map/u);
   assert.match(ui, /private-gallery\/" \+ photo\.mediaId/u);
   assert.match(ui, /\{item\.code\}/u);
