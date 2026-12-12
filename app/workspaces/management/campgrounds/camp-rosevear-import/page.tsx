@@ -49,7 +49,7 @@ export default async function CampRosevearImportPage({
           <h2>Original private map projection</h2>
           <p>
             <Link href="/workspaces/management/campgrounds/camp-rosevear-map">
-              Open the private shared-coordinate map preview
+              Open campground gallery and map redesign status
             </Link>
           </p>
           <p>
