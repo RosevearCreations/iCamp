@@ -17,8 +17,8 @@ export function CanonicalMap({ scene }: { scene: CanonicalMapScene293 }) {
   return (
     <div className="page-stack">
       <p>
-        The earlier schematic has not passed visual acceptance. The
-        coordinate diagnostic is optional; the gallery remains available.
+        The earlier schematic has not passed visual acceptance. The coordinate
+        diagnostic is optional; the gallery remains available.
       </p>
       <button
         type="button"
@@ -219,7 +219,10 @@ export function CanonicalMap({ scene }: { scene: CanonicalMapScene293 }) {
           </Link>
         </section>
       ) : (
-        <p>Select a campsite, cabin or facility to see its four linked photographs.</p>
+        <p>
+          Select a campsite, cabin or facility to see its four linked
+          photographs.
+        </p>
       )}
     </div>
   );
