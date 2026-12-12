@@ -100,11 +100,23 @@ function EventEditor({
       {facilityOptions.installed ? (
         <label>
           Registered campground facility
-          <select name="facilityAssetId" defaultValue={event?.facilityAssetId ?? ""}>
-            <option value="">Other meeting place (not a registered facility)</option>
+          <select
+            name="facilityAssetId"
+            defaultValue={event?.facilityAssetId ?? ""}
+          >
+            <option value="">
+              Other meeting place (not a registered facility)
+            </option>
             {facilityOptions.facilities.map((facility) => (
-              <option key={facility.id} value={facility.id} disabled={!facility.available && facility.id !== event?.facilityAssetId}>
-                {facility.code} — {facility.name}{facility.available ? "" : " (unavailable)"}
+              <option
+                key={facility.id}
+                value={facility.id}
+                disabled={
+                  !facility.available && facility.id !== event?.facilityAssetId
+                }
+              >
+                {facility.code} — {facility.name}
+                {facility.available ? "" : " (unavailable)"}
               </option>
             ))}
           </select>
