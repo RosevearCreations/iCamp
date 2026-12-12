@@ -16,6 +16,7 @@ import {
 import {
   listManagedRecreationEvents,
   listManagedRecreationRequests,
+  listRecreationFacilities305,
 } from "@/lib/recreation-events/postgres.mjs";
 
 import {
@@ -39,6 +40,7 @@ type FormEvent = {
   description: string;
   category: string;
   locationName: string;
+  facilityAssetId?: string | null;
   eventDate: string;
   startTime: string;
   endTime: string;
@@ -54,9 +56,11 @@ type FormEvent = {
 function EventEditor({
   event,
   campgroundId,
+  facilityOptions,
 }: {
   event: FormEvent | null;
   campgroundId: string;
+  facilityOptions: Awaited<ReturnType<typeof listRecreationFacilities305>>;
 }) {
   return (
     <form action={saveRecreationEventAction} className={styles.form}>
@@ -93,13 +97,39 @@ function EventEditor({
           ))}
         </select>
       </label>
+      {facilityOptions.installed ? (
+        <label>
+          Registered campground facility
+          <select
+            name="facilityAssetId"
+            defaultValue={event?.facilityAssetId ?? ""}
+          >
+            <option value="">
+              Other meeting place (not a registered facility)
+            </option>
+            {facilityOptions.facilities.map((facility) => (
+              <option
+                key={facility.id}
+                value={facility.id}
+                disabled={
+                  !facility.available && facility.id !== event?.facilityAssetId
+                }
+              >
+                {facility.code} — {facility.name}
+                {facility.available ? "" : " (unavailable)"}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <p>Registered facility scheduling requires the database migration.</p>
+      )}
       <label>
-        Meeting place
+        Other meeting place (required when no facility is selected)
         <input
           name="locationName"
           minLength={3}
           maxLength={160}
-          required
           defaultValue={event?.locationName ?? ""}
         />
       </label>
@@ -226,12 +256,16 @@ export default async function ManageRecreationPage({
   const selected =
     authorized.find((cg) => cg.campgroundId === params.campground) ??
     authorized[0];
-  const [events, requests] = await Promise.all([
+  const [events, requests, facilityOptions] = await Promise.all([
     listManagedRecreationEvents({
       userId: session.user.id,
       campgroundId: selected.campgroundId,
     }),
     listManagedRecreationRequests({
+      userId: session.user.id,
+      campgroundId: selected.campgroundId,
+    }),
+    listRecreationFacilities305({
       userId: session.user.id,
       campgroundId: selected.campgroundId,
     }),
@@ -303,7 +337,11 @@ export default async function ManageRecreationPage({
             title="Create an activity"
             helpTopic="campground.structure"
           />
-          <EventEditor event={null} campgroundId={selected.campgroundId} />
+          <EventEditor
+            event={null}
+            campgroundId={selected.campgroundId}
+            facilityOptions={facilityOptions}
+          />
         </section>
         <section className="content-panel">
           <SectionHeading
@@ -329,6 +367,7 @@ export default async function ManageRecreationPage({
                 <EventEditor
                   event={event}
                   campgroundId={selected.campgroundId}
+                  facilityOptions={facilityOptions}
                 />
               </details>
             ))
