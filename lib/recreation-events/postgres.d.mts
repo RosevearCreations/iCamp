@@ -52,6 +52,7 @@ export interface OwnRecreationRequest {
   status: string;
   eventTitle: string;
   eventDate: string;
+  eventStatus: string;
   campgroundName: string;
   createdAt: string;
 }
@@ -84,4 +85,18 @@ export function listRecreationFacilities305(input: {
 }): Promise<{
   installed: boolean;
   facilities: { id: string; code: string; name: string; available: boolean }[];
+}>;
+
+export function cancelRecreationEvent305(input: {
+  actorUserId: string;
+  actorSessionId: string;
+  campgroundId: string;
+  eventId: string;
+  expectedRowVersion: number;
+  reason: string;
+}): Promise<{
+  eventId: string;
+  releasedRequests: number;
+  releasedPlaces: number;
+  reused: boolean;
 }>;
