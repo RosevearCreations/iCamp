@@ -286,11 +286,11 @@ export default async function ManageRecreationPage({
           <h1>Recreation schedule & request review</h1>
           <p className="hero-panel__lead">
             Publish source-backed event times and optional request capacity.
-            Scheduled events at the same venue cannot overlap. Resolve
-            active requests before changing the venue or times, or use the
-            separate cancellation operation to release them together.
-            Requests consume provisional places and remain separate from
-            booking, payment, ticketing, SMS, gate access and admission.
+            Scheduled events at the same venue cannot overlap. Resolve active
+            requests before changing the venue or times, or use the separate
+            cancellation operation to release them together. Requests consume
+            provisional places and remain separate from booking, payment,
+            ticketing, SMS, gate access and admission.
           </p>
           <div className="hero-actions">
             <Link className="secondary-link" href="/events">
@@ -375,23 +375,44 @@ export default async function ManageRecreationPage({
                   facilityOptions={facilityOptions}
                 />
                 {event.status === "scheduled" ? (
-                  <form action={cancelRecreationEventAction} className={styles.form}>
+                  <form
+                    action={cancelRecreationEventAction}
+                    className={styles.form}
+                  >
                     <h3>Cancel event and release requests</h3>
                     <p>
                       Cancels this activity and declines its active provisional
-                      requests in one operation. Existing stay reservations
-                      are unchanged. No automatic refund or notification.
+                      requests in one operation. Existing stay reservations are
+                      unchanged. No automatic refund or notification.
                     </p>
-                    <input type="hidden" name="campgroundId" value={selected.campgroundId} />
+                    <input
+                      type="hidden"
+                      name="campgroundId"
+                      value={selected.campgroundId}
+                    />
                     <input type="hidden" name="eventId" value={event.id} />
-                    <input type="hidden" name="rowVersion" value={event.rowVersion} />
+                    <input
+                      type="hidden"
+                      name="rowVersion"
+                      value={event.rowVersion}
+                    />
                     <label>
                       Internal cancellation reason
-                      <textarea name="reason" minLength={10} maxLength={500} required />
+                      <textarea
+                        name="reason"
+                        minLength={10}
+                        maxLength={500}
+                        required
+                      />
                     </label>
                     <label>
-                      <input type="checkbox" name="confirmCancellation" required />{" "}
-                      Confirm cancellation of this event and release all active requests.
+                      <input
+                        type="checkbox"
+                        name="confirmCancellation"
+                        required
+                      />{" "}
+                      Confirm cancellation of this event and release all active
+                      requests.
                     </label>
                     <button type="submit" className="primary-button">
                       Cancel event
