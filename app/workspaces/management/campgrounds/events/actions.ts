@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import { requireCampgroundPermission } from "@/lib/authz/current-user";
 import {
+  cancelRecreationEvent305,
   reviewRecreationRequest,
   saveRecreationEvent,
 } from "@/lib/recreation-events/postgres.mjs";
@@ -80,4 +81,32 @@ export async function reviewRecreationRequestAction(form: FormData) {
     redirect(back(campgroundId, "error=review"));
   }
   redirect(back(campgroundId, "saved=review"));
+}
+
+export async function cancelRecreationEventAction(form: FormData) {
+  const campgroundId = field(form, "campgroundId");
+  const session = await requireCampgroundPermission(
+    campgroundId,
+    "event.manage",
+    path,
+  );
+  try {
+    if (form.get("confirmCancellation") !== "on")
+      throw new Error("Confirm the cancellation before proceeding.");
+    await cancelRecreationEvent305({
+      actorUserId: session.user.id,
+      actorSessionId: session.sessionId,
+      campgroundId,
+      eventId: field(form, "eventId"),
+      expectedRowVersion: Number(field(form, "rowVersion")),
+      reason: field(form, "reason"),
+    });
+    revalidatePath(path);
+    revalidatePath("/events");
+    revalidatePath("/guest/events");
+  } catch (error) {
+    if (error && typeof error === "object" && "digest" in error) throw error;
+    redirect(back(campgroundId, "error=cancel"));
+  }
+  redirect(back(campgroundId, "saved=cancel"));
 }

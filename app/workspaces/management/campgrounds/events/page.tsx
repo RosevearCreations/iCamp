@@ -20,6 +20,7 @@ import {
 } from "@/lib/recreation-events/postgres.mjs";
 
 import {
+  cancelRecreationEventAction,
   reviewRecreationRequestAction,
   saveRecreationEventAction,
 } from "./actions";
@@ -192,7 +193,9 @@ function EventEditor({
       <label>
         Event status
         <select name="status" defaultValue={event?.status ?? "scheduled"}>
-          <option value="scheduled">Scheduled</option>
+          <option value="scheduled" disabled={event?.status === "cancelled"}>
+            Scheduled
+          </option>
           <option value="cancelled">Cancelled</option>
         </select>
       </label>
@@ -283,10 +286,11 @@ export default async function ManageRecreationPage({
           <h1>Recreation schedule & request review</h1>
           <p className="hero-panel__lead">
             Publish source-backed event times and optional request capacity.
-            Scheduled events at the same named venue cannot overlap. Resolve
-            active requests before changing the venue, times or cancelling.
-            Requests consume provisional places and remain separate from
-            booking, payment, ticketing, SMS, gate access and admission.
+            Scheduled events at the same venue cannot overlap. Resolve active
+            requests before changing the venue or times, or use the separate
+            cancellation operation to release them together. Requests consume
+            provisional places and remain separate from booking, payment,
+            ticketing, SMS, gate access and admission.
           </p>
           <div className="hero-actions">
             <Link className="secondary-link" href="/events">
@@ -296,8 +300,9 @@ export default async function ManageRecreationPage({
         </section>
         {params.saved ? (
           <p role="status" className={styles.notice}>
-            Update saved internally and audited. No admission or external
-            message was issued.
+            {params.saved === "cancel"
+              ? "Event cancelled and provisional requests released. No external message or refund was issued."
+              : "Update saved internally and audited. No admission or external message was issued."}
           </p>
         ) : null}
         {params.error ? (
@@ -369,6 +374,51 @@ export default async function ManageRecreationPage({
                   campgroundId={selected.campgroundId}
                   facilityOptions={facilityOptions}
                 />
+                {event.status === "scheduled" ? (
+                  <form
+                    action={cancelRecreationEventAction}
+                    className={styles.form}
+                  >
+                    <h3>Cancel event and release requests</h3>
+                    <p>
+                      Cancels this activity and declines its active provisional
+                      requests in one operation. Existing stay reservations are
+                      unchanged. No automatic refund or notification.
+                    </p>
+                    <input
+                      type="hidden"
+                      name="campgroundId"
+                      value={selected.campgroundId}
+                    />
+                    <input type="hidden" name="eventId" value={event.id} />
+                    <input
+                      type="hidden"
+                      name="rowVersion"
+                      value={event.rowVersion}
+                    />
+                    <label>
+                      Internal cancellation reason
+                      <textarea
+                        name="reason"
+                        minLength={10}
+                        maxLength={500}
+                        required
+                      />
+                    </label>
+                    <label>
+                      <input
+                        type="checkbox"
+                        name="confirmCancellation"
+                        required
+                      />{" "}
+                      Confirm cancellation of this event and release all active
+                      requests.
+                    </label>
+                    <button type="submit" className="primary-button">
+                      Cancel event
+                    </button>
+                  </form>
+                ) : null}
               </details>
             ))
           )}
