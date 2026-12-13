@@ -208,6 +208,9 @@ export default async function GuestRecreationPage({
                   <p>Requested places: {request.partySize}</p>
                   <p>
                     Status: <strong>{request.status}</strong>
+                    {request.eventStatus === "cancelled"
+                      ? " — event cancelled by the campground"
+                      : ""}
                     {request.status === "reviewed"
                       ? " — staff reviewed; admission is not confirmed"
                       : ""}
