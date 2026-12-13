@@ -54,7 +54,9 @@ test("304C cancellation retries return before mutation or audit append", () => {
     const retry = cancellation.indexOf(replay);
     const mutation = cancellation.indexOf("update icamp_private.");
     const audit = cancellation.indexOf("await appendAuditEvent");
-    assert.ok(lock >= 0 && lock < retry && retry < mutation && mutation < audit);
+    assert.ok(
+      lock >= 0 && lock < retry && retry < mutation && mutation < audit,
+    );
     assert.match(cancellation, /campground_id=\$2/u);
   }
 });
