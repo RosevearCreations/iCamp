@@ -196,3 +196,26 @@ test("Build181 public and guest screens distinguish pending requests from admiss
   assert.match(guestPage, /Withdraw request/);
   assert.match(managerPage, /Mark reviewed \(not admitted\)/);
 });
+
+test("Build305 excludes ended events and rechecks expiry before inserting requests", () => {
+  const backend = read("../lib/recreation-events/postgres.mjs");
+  const publicQuery = backend.slice(
+    backend.indexOf("export async function listPublicRecreationEvents"),
+    backend.indexOf("async function facilitySchema305"),
+  );
+  const submit = backend.slice(
+    backend.indexOf("export async function requestRecreationRegistration"),
+    backend.indexOf("export async function withdrawRecreationRequest"),
+  );
+  const cutoff =
+    "(e.event_date + e.end_time) > (statement_timestamp() at time zone c.timezone)";
+  assert.ok(publicQuery.includes(cutoff));
+  assert.ok(submit.includes(cutoff));
+  assert.ok(submit.indexOf("for update of e") < submit.indexOf(cutoff));
+  assert.ok(submit.indexOf("for share") < submit.indexOf(cutoff));
+  assert.match(submit, /if \(saved\.rowCount !== 1\)/u);
+  assert.ok(
+    submit.indexOf("return previous.rows[0].id") < submit.indexOf(cutoff),
+    "a matching prior request remains idempotent after expiry",
+  );
+});
