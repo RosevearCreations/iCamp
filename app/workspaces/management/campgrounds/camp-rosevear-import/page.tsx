@@ -125,7 +125,8 @@ export default async function CampRosevearImportPage({
             </p>
           ) : params.suppliers === "review" ? (
             <p role="alert">
-              Supplier import requires review. No partial changes were committed.
+              Supplier import requires review. No partial changes were
+              committed.
             </p>
           ) : null}
         </section>
