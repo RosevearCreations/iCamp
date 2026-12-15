@@ -10,6 +10,7 @@ import { FolderImport } from "./folder-import";
 import { BlueprintImport } from "./blueprint-import";
 import { projectPrivateMapAction } from "./map-actions";
 import { importOperationalGuestsAction } from "./guest-import-actions";
+import { importOperationalSuppliersAction } from "./supplier-import-actions";
 
 const path = "/workspaces/management/campgrounds/camp-rosevear-import";
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 export default async function CampRosevearImportPage({
   searchParams,
 }: {
-  searchParams: Promise<{ map?: string; guests?: string }>;
+  searchParams: Promise<{ map?: string; guests?: string; suppliers?: string }>;
 }) {
   const params = await searchParams;
   const session = await requireStaff(path);
@@ -105,6 +106,26 @@ export default async function CampRosevearImportPage({
             <p role="alert">
               Import not completed. Check the exact file and permissions.
               Existing records are not overwritten.
+            </p>
+          ) : null}
+        </section>
+        <section className="content-panel">
+          <h2>Private fictional suppliers</h2>
+          <p>
+            Import the 12 recovered approved supplier profiles into the private
+            sample campground. No ordering, purchasing, contact delivery or
+            payments are enabled. Existing matching records are reused.
+          </p>
+          <form action={importOperationalSuppliersAction}>
+            <button type="submit">Import private fictional suppliers</button>
+          </form>
+          {params.suppliers === "imported" ? (
+            <p role="status">
+              Supplier import submitted. Verify the private vendor dashboard.
+            </p>
+          ) : params.suppliers === "review" ? (
+            <p role="alert">
+              Supplier import requires review. No partial changes were committed.
             </p>
           ) : null}
         </section>
