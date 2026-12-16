@@ -152,7 +152,8 @@ export default async function CampRosevearImportPage({
             </p>
           ) : params.equipment === "review" ? (
             <p role="alert">
-              Equipment import requires review. No partial changes were committed.
+              Equipment import requires review. No partial changes were
+              committed.
             </p>
           ) : null}
         </section>
