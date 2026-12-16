@@ -7,6 +7,8 @@ import { SectionHeading } from "@/components/section-heading";
 import { safeReturnPath } from "@/lib/auth/request-security";
 import { workspaceKind288 } from "@/lib/build288/workspace.mjs";
 
+import { LoginPasswordField } from "./login-password-field";
+
 export const metadata: Metadata = {
   title: "Sign in · iCamp",
   description: "Sign in to iCamp.",
@@ -127,17 +129,7 @@ export default async function LoginPage({
               />
             </label>
 
-            <label>
-              <span>Password</span>
-              <input
-                autoComplete="current-password"
-                maxLength={128}
-                minLength={12}
-                name="password"
-                required
-                type="password"
-              />
-            </label>
+            <LoginPasswordField />
 
             <button className="primary-button" type="submit">
               Sign in
