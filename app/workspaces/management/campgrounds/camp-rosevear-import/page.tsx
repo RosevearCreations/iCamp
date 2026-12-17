@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { requireStaff } from "@/lib/auth/current-session";
 import { authorizeFolder293 } from "@/lib/build293/folder-import.mjs";
+import { readOperationalSupplierReceipt293 } from "@/lib/build293/operational-suppliers.mjs";
+import { readOperationalEquipmentReceipt293 } from "@/lib/build293/operational-equipment.mjs";
 import { readOperationalGuestReceipt293 } from "@/lib/build293/operational-guests.mjs";
 import { FolderImport } from "./folder-import";
 import { BlueprintImport } from "./blueprint-import";
@@ -36,6 +38,12 @@ export default async function CampRosevearImportPage({
   const guestReceipt = await readOperationalGuestReceipt293(session).catch(
     () => null,
   );
+  const supplierReceipt = await readOperationalSupplierReceipt293(
+    session,
+  ).catch(() => null);
+  const equipmentReceipt = await readOperationalEquipmentReceipt293(
+    session,
+  ).catch(() => null);
   return (
     <AppShell>
       <div className="page-stack">
@@ -122,19 +130,36 @@ export default async function CampRosevearImportPage({
             sample campground. No ordering, purchasing, contact delivery or
             payments are enabled. Existing matching records are reused.
           </p>
-          <form action={importOperationalSuppliersAction}>
-            <button type="submit">Import private fictional suppliers</button>
-          </form>
-          {params.suppliers === "imported" ? (
+          {supplierReceipt?.complete ? (
             <p role="status">
-              Supplier import submitted. Verify the private vendor dashboard.
+              Import complete: {supplierReceipt.matched} supplier profiles and{" "}
+              {supplierReceipt.audited} verified import events. No repeat import
+              needed.
             </p>
-          ) : params.suppliers === "review" ? (
+          ) : !supplierReceipt || supplierReceipt.requiresReview ? (
             <p role="alert">
-              Supplier import requires review. No partial changes were
-              committed.
+              Supplier receipt is unavailable or requires reconciliation. No
+              repeat import is offered until verified.
             </p>
-          ) : null}
+          ) : (
+            <>
+              <p>
+                {supplierReceipt.matched} of {supplierReceipt.expected} supplier
+                profiles verified.
+              </p>
+              <form action={importOperationalSuppliersAction}>
+                <button type="submit">
+                  Import private fictional suppliers
+                </button>
+              </form>
+              {params.suppliers === "review" ? (
+                <p role="alert">
+                  Supplier import did not complete. Existing records are not
+                  overwritten.
+                </p>
+              ) : null}
+            </>
+          )}
         </section>
         <section className="content-panel">
           <h2>Private fictional equipment</h2>
@@ -143,19 +168,36 @@ export default async function CampRosevearImportPage({
             records are reused; no real equipment operations or purchases are
             performed.
           </p>
-          <form action={importOperationalEquipmentAction}>
-            <button type="submit">Import private fictional equipment</button>
-          </form>
-          {params.equipment === "imported" ? (
+          {equipmentReceipt?.complete ? (
             <p role="status">
-              All 48 equipment records verified in the private sample.
+              Import complete: {equipmentReceipt.matched} equipment records and{" "}
+              {equipmentReceipt.audited} verified import events. No repeat
+              import needed.
             </p>
-          ) : params.equipment === "review" ? (
+          ) : !equipmentReceipt || equipmentReceipt.requiresReview ? (
             <p role="alert">
-              Equipment import requires review. No partial changes were
-              committed.
+              Equipment receipt is unavailable or requires reconciliation. No
+              repeat import is offered until verified.
             </p>
-          ) : null}
+          ) : (
+            <>
+              <p>
+                {equipmentReceipt.matched} of {equipmentReceipt.expected}{" "}
+                equipment records verified.
+              </p>
+              <form action={importOperationalEquipmentAction}>
+                <button type="submit">
+                  Import private fictional equipment
+                </button>
+              </form>
+              {params.equipment === "review" ? (
+                <p role="alert">
+                  Equipment import did not complete. Existing records are not
+                  overwritten.
+                </p>
+              ) : null}
+            </>
+          )}
         </section>
         <BlueprintImport />
         <FolderImport />
