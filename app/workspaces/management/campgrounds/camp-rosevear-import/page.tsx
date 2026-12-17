@@ -11,6 +11,7 @@ import { BlueprintImport } from "./blueprint-import";
 import { projectPrivateMapAction } from "./map-actions";
 import { importOperationalGuestsAction } from "./guest-import-actions";
 import { importOperationalSuppliersAction } from "./supplier-import-actions";
+import { importOperationalEquipmentAction } from "./equipment-import-actions";
 
 const path = "/workspaces/management/campgrounds/camp-rosevear-import";
 export const dynamic = "force-dynamic";
@@ -22,7 +23,12 @@ export const metadata: Metadata = {
 export default async function CampRosevearImportPage({
   searchParams,
 }: {
-  searchParams: Promise<{ map?: string; guests?: string; suppliers?: string }>;
+  searchParams: Promise<{
+    map?: string;
+    guests?: string;
+    suppliers?: string;
+    equipment?: string;
+  }>;
 }) {
   const params = await searchParams;
   const session = await requireStaff(path);
@@ -126,6 +132,27 @@ export default async function CampRosevearImportPage({
           ) : params.suppliers === "review" ? (
             <p role="alert">
               Supplier import requires review. No partial changes were
+              committed.
+            </p>
+          ) : null}
+        </section>
+        <section className="content-panel">
+          <h2>Private fictional equipment</h2>
+          <p>
+            Import the 48 approved sample equipment records. Existing matching
+            records are reused; no real equipment operations or purchases are
+            performed.
+          </p>
+          <form action={importOperationalEquipmentAction}>
+            <button type="submit">Import private fictional equipment</button>
+          </form>
+          {params.equipment === "imported" ? (
+            <p role="status">
+              All 48 equipment records verified in the private sample.
+            </p>
+          ) : params.equipment === "review" ? (
+            <p role="alert">
+              Equipment import requires review. No partial changes were
               committed.
             </p>
           ) : null}
