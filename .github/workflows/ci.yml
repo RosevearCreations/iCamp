@@ -399,3 +399,9 @@ jobs:
           --tuples-only
           --no-align
           -c "select version || ':' || name from icamp_meta.schema_migrations order by version;"
+
+      - name: Build 303 real paid-tag redemption collision and reservation scope
+        run: node scripts/build303-redemption-concurrency.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD303_CONCURRENCY_ACK: ISOLATED_DB_ONLY
