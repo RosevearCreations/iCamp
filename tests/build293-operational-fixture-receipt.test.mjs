@@ -16,13 +16,20 @@ const audit = ({ id, fixtureId }) => ({
 });
 
 test("empty and partial imports are pending, exact native and audit matches complete", () => {
-  assert.deepEqual(fixtureReceipt293(plan, plan.map((row) => row.id), []), {
-    expected: 48,
-    matched: 0,
-    audited: 0,
-    complete: false,
-    requiresReview: false,
-  });
+  assert.deepEqual(
+    fixtureReceipt293(
+      plan,
+      plan.map((row) => row.id),
+      [],
+    ),
+    {
+      expected: 48,
+      matched: 0,
+      audited: 0,
+      complete: false,
+      requiresReview: false,
+    },
+  );
   assert.deepEqual(
     fixtureReceipt293(
       plan,

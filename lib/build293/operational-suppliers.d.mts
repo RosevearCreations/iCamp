@@ -4,7 +4,9 @@ export function importOperationalSuppliers293(
   session: ActiveSession,
 ): Promise<{ suppliers: number; inserted: number }>;
 
-export function readOperationalSupplierReceipt293(session: ActiveSession): Promise<{
+export function readOperationalSupplierReceipt293(
+  session: ActiveSession,
+): Promise<{
   expected: number;
   matched: number;
   audited: number;

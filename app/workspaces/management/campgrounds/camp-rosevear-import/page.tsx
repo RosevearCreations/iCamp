@@ -148,7 +148,9 @@ export default async function CampRosevearImportPage({
                 profiles verified.
               </p>
               <form action={importOperationalSuppliersAction}>
-                <button type="submit">Import private fictional suppliers</button>
+                <button type="submit">
+                  Import private fictional suppliers
+                </button>
               </form>
               {params.suppliers === "review" ? (
                 <p role="alert">
@@ -169,8 +171,8 @@ export default async function CampRosevearImportPage({
           {equipmentReceipt?.complete ? (
             <p role="status">
               Import complete: {equipmentReceipt.matched} equipment records and{" "}
-              {equipmentReceipt.audited} verified import events. No repeat import
-              needed.
+              {equipmentReceipt.audited} verified import events. No repeat
+              import needed.
             </p>
           ) : !equipmentReceipt || equipmentReceipt.requiresReview ? (
             <p role="alert">
@@ -180,11 +182,13 @@ export default async function CampRosevearImportPage({
           ) : (
             <>
               <p>
-                {equipmentReceipt.matched} of {equipmentReceipt.expected} equipment
-                records verified.
+                {equipmentReceipt.matched} of {equipmentReceipt.expected}{" "}
+                equipment records verified.
               </p>
               <form action={importOperationalEquipmentAction}>
-                <button type="submit">Import private fictional equipment</button>
+                <button type="submit">
+                  Import private fictional equipment
+                </button>
               </form>
               {params.equipment === "review" ? (
                 <p role="alert">

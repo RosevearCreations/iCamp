@@ -4,7 +4,9 @@ export function importOperationalEquipment293(
   session: ActiveSession,
 ): Promise<{ equipment: number; inserted: number }>;
 
-export function readOperationalEquipmentReceipt293(session: ActiveSession): Promise<{
+export function readOperationalEquipmentReceipt293(
+  session: ActiveSession,
+): Promise<{
   expected: number;
   matched: number;
   audited: number;
