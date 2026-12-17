@@ -41,8 +41,11 @@ async function setup() {
       client,
       "select organization_id,campground_id,id as section_id from public.campground_sections where lifecycle_state='active' order by id limit 1",
     );
-    const { organization_id: org, campground_id: camp, section_id: section } =
-      scope;
+    const {
+      organization_id: org,
+      campground_id: camp,
+      section_id: section,
+    } = scope;
     actor = (
       await one(
         client,
