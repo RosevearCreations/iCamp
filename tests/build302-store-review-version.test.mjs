@@ -32,3 +32,31 @@ test("store staff review is bound to the rendered cart version", () => {
   assert.match(source, /payment: false/u);
   assert.match(source, /stockReserved: false/u);
 });
+
+test("302 positive review locks the current scoped catalog and rejects missing or unpublished lines", () => {
+  const source = read("../lib/store-cart/postgres.mjs").split(
+    "export async function reviewStoreCart(",
+  )[1];
+  const guard = source.indexOf('if (decision === "reviewed")');
+  const lock = source.indexOf("order by p.id for share of p");
+  const save = source.indexOf("update icamp_private.guest_store_cart_drafts");
+  assert.ok(
+    guard > source.indexOf("for update") && guard < lock && lock < save,
+  );
+  const check = source.slice(guard, save);
+  assert.match(
+    check,
+    /p\.campground_id=l\.campground_id and p\.organization_id=l\.organization_id/u,
+  );
+  assert.match(
+    check,
+    /l\.cart_id=\$1 and l\.campground_id=\$2 and l\.organization_id=\$3/u,
+  );
+  assert.match(check, /products\.rowCount === 0/u);
+  assert.match(
+    check,
+    /products\.rowCount !== products\.rows\[0\]\.line_count/u,
+  );
+  assert.match(check, /row\.is_published !== true/u);
+  assert.match(check, /throw new Error/u);
+});
