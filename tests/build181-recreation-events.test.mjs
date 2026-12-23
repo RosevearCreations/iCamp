@@ -219,3 +219,19 @@ test("Build305 excludes ended events and rechecks expiry before inserting reques
     "a matching prior request remains idempotent after expiry",
   );
 });
+
+test("305 withdrawal retry checks ownership under lock before skipping mutation and audit", () => {
+  const source = read("../lib/recreation-events/postgres.mjs");
+  const withdraw = source.slice(
+    source.indexOf("export async function withdrawRecreationRequest"),
+    source.indexOf("export async function reviewRecreationRequest"),
+  );
+  assert.match(
+    withdraw,
+    /await requireGuest.*guest_user_id=\$2 for update.*prior.rowCount !== 1.*if \(before.status === "withdrawn"\) return;/su,
+  );
+  assert.match(
+    withdraw,
+    /"withdrawn"\) return;.*"pending", "reviewed".*throw new Error.*update icamp_private.*appendAuditEvent/su,
+  );
+});
