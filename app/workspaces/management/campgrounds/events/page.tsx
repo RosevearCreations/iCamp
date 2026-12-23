@@ -190,15 +190,7 @@ function EventEditor({
           defaultValue={event?.ageGuidance ?? ""}
         />
       </label>
-      <label>
-        Event status
-        <select name="status" defaultValue={event?.status ?? "scheduled"}>
-          <option value="scheduled" disabled={event?.status === "cancelled"}>
-            Scheduled
-          </option>
-          <option value="cancelled">Cancelled</option>
-        </select>
-      </label>
+      <input type="hidden" name="status" value="scheduled" />
       <label>
         <input
           type="checkbox"
@@ -369,56 +361,64 @@ export default async function ManageRecreationPage({
                   Active provisional requests: {event.requestedPlaces}. The
                   published schedule never guarantees admission.
                 </p>
-                <EventEditor
-                  event={event}
-                  campgroundId={selected.campgroundId}
-                  facilityOptions={facilityOptions}
-                />
                 {event.status === "scheduled" ? (
-                  <form
-                    action={cancelRecreationEventAction}
-                    className={styles.form}
-                  >
-                    <h3>Cancel event and release requests</h3>
-                    <p>
-                      Cancels this activity and declines its active provisional
-                      requests in one operation. Existing stay reservations are
-                      unchanged. No automatic refund or notification.
-                    </p>
-                    <input
-                      type="hidden"
-                      name="campgroundId"
-                      value={selected.campgroundId}
+                  <>
+                    <EventEditor
+                      event={event}
+                      campgroundId={selected.campgroundId}
+                      facilityOptions={facilityOptions}
                     />
-                    <input type="hidden" name="eventId" value={event.id} />
-                    <input
-                      type="hidden"
-                      name="rowVersion"
-                      value={event.rowVersion}
-                    />
-                    <label>
-                      Internal cancellation reason
-                      <textarea
-                        name="reason"
-                        minLength={10}
-                        maxLength={500}
-                        required
-                      />
-                    </label>
-                    <label>
+                    <form
+                      action={cancelRecreationEventAction}
+                      className={styles.form}
+                    >
+                      <h3>Cancel event and release requests</h3>
+                      <p>
+                        Cancels this activity and declines its active
+                        provisional requests in one operation. Existing stay
+                        reservations are unchanged. No automatic refund or
+                        notification.
+                      </p>
                       <input
-                        type="checkbox"
-                        name="confirmCancellation"
-                        required
-                      />{" "}
-                      Confirm cancellation of this event and release all active
-                      requests.
-                    </label>
-                    <button type="submit" className="primary-button">
-                      Cancel event
-                    </button>
-                  </form>
-                ) : null}
+                        type="hidden"
+                        name="campgroundId"
+                        value={selected.campgroundId}
+                      />
+                      <input type="hidden" name="eventId" value={event.id} />
+                      <input
+                        type="hidden"
+                        name="rowVersion"
+                        value={event.rowVersion}
+                      />
+                      <label>
+                        Internal cancellation reason
+                        <textarea
+                          name="reason"
+                          minLength={10}
+                          maxLength={500}
+                          required
+                        />
+                      </label>
+                      <label>
+                        <input
+                          type="checkbox"
+                          name="confirmCancellation"
+                          required
+                        />{" "}
+                        Confirm cancellation of this event and release all
+                        active requests.
+                      </label>
+                      <button type="submit" className="primary-button">
+                        Cancel event
+                      </button>
+                    </form>
+                  </>
+                ) : (
+                  <p>
+                    This event was cancelled. Create a new event to reschedule
+                    it.
+                  </p>
+                )}
               </details>
             ))
           )}

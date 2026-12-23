@@ -405,3 +405,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD303_CONCURRENCY_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 305 event scheduling and cancellation under contention
+        run: node scripts/build305-event-scheduling.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD305_SCHEDULING_ACK: ISOLATED_DB_ONLY
