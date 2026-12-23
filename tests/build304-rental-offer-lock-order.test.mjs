@@ -33,3 +33,24 @@ test("304A keeps the existing database offer locks and bidirectional guards", ()
     /s\.planned_day between new\.start_date and new\.end_date/u,
   );
 });
+
+test("304 rechecks the local end time after waiting on the offer lock", () => {
+  const source = read("lib/rental-planner/sessions263-postgres.mjs");
+  const plan = source
+    .split("export async function planSupervisedSession263")[1]
+    .split("export async function cancelSupervisedSession263")[0];
+  const lock = plan.indexOf("for update of o");
+  const insert = plan.indexOf("insert into icamp_private.rental_sessions263");
+  const cutoff = plan.indexOf("statement_timestamp() at time zone c.timezone");
+  const rejected = plan.indexOf("if (inserted.rowCount !== 1)");
+  const audit = plan.indexOf("await appendAuditEvent");
+  assert.ok(
+    lock >= 0 &&
+      lock < insert &&
+      insert < cutoff &&
+      cutoff < rejected &&
+      rejected < audit,
+  );
+  assert.match(plan, /c.id=\$2 and c.organization_id=\$1/u);
+  assert.ok(plan.includes("($4::date + $6::integer * interval '1 minute') >"));
+});

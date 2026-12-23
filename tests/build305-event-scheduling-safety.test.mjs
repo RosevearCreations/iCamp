@@ -63,3 +63,46 @@ test("305A event writes serialize and check tenant-scoped venue overlap", () => 
   assert.match(save, /id <> \$7::uuid/u);
   assert.match(save, /normalized\.status === "scheduled"/u);
 });
+
+test("305 event editing cannot bypass cancellation confirmation and audit", () => {
+  const page = readFileSync(
+    new URL(
+      "../app/workspaces/management/campgrounds/events/page.tsx",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  const source = readFileSync(
+    new URL("../lib/recreation-events/postgres.mjs", import.meta.url),
+    "utf8",
+  );
+  const save = source
+    .split("export async function saveRecreationEvent")[1]
+    .split("export async function cancelRecreationEvent305")[0];
+  assert.doesNotMatch(page, /<option value="cancelled"/u);
+  assert.match(page, /name="confirmCancellation"/u);
+  assert.match(page, /action=\{cancelRecreationEventAction\}/u);
+  const reject = save.indexOf('input.status !== "scheduled"');
+  assert.ok(reject >= 0 && reject < save.indexOf("return transaction"));
+  assert.match(save, /throw new Error\(\s*"Use the cancellation form/u);
+  assert.match(save, /before\?\.status === "cancelled"/u);
+});
+
+test("305 published events must still be current after the scheduling locks", () => {
+  const source = readFileSync(
+    new URL("../lib/recreation-events/postgres.mjs", import.meta.url),
+    "utf8",
+  );
+  const save = source.split("export async function saveRecreationEvent")[1];
+  const lock = save.indexOf("pg_advisory_xact_lock");
+  const cutoff = save.indexOf(
+    "($3::date + $4::time) > (statement_timestamp() at time zone timezone)",
+  );
+  const reject = save.indexOf("if (!current.rowCount)");
+  assert.ok(
+    lock >= 0 &&
+      lock < cutoff &&
+      cutoff < reject &&
+      reject < save.indexOf("const fields"),
+  );
+});
