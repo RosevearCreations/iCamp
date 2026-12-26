@@ -3,6 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 
 import {
+  assertCredentialReplay294,
   classifyCredentialValidityChange,
   credentialNeedsGeneratedSecret,
   normalizeCredentialLifecycleReason,
@@ -143,4 +144,62 @@ test("Build 294 rejects cross-reservation credential idempotency replay", () => 
     service,
     /Credential idempotency key belongs to another reservation/u,
   );
+});
+
+test("294 retries must match the original credential and replacement context", () => {
+  const value = normalizeReservationCredentialProvisionInput({
+    credentialType: "qr_pass",
+    subjectLabel: "Synthetic stay pass",
+  });
+  const row = {
+    credential_type: "qr_pass",
+    subject_label: value.subjectLabel,
+    sync_with_stay: true,
+    source_channel: "staff",
+    replacement_for_assignment_id: null,
+    provider_matches: true,
+  };
+  const check = (changes = {}) =>
+    assertCredentialReplay294({ ...row, ...changes }, value, "staff", null);
+  assert.doesNotThrow(() => check());
+  for (const change of [
+    { credential_type: "wristband" },
+    { subject_label: "Different stay pass" },
+    { sync_with_stay: false },
+    { source_channel: "web" },
+    { replacement_for_assignment_id: "another-pass" },
+    { provider_matches: false },
+    { provider_matches: null },
+  ])
+    assert.throws(() => check(change), /original request/u);
+  const replaced = { ...row, replacement_for_assignment_id: "original-pass" };
+  assert.doesNotThrow(() =>
+    assertCredentialReplay294(replaced, value, "staff", "original-pass"),
+  );
+  assert.throws(
+    () => assertCredentialReplay294(replaced, value, "staff", "different-pass"),
+    /original request/u,
+  );
+});
+
+test("294 provider equality is scoped to the prior request before replay returns", () => {
+  const source = fs.readFileSync(
+    new URL("../lib/access-credential-lifecycle/postgres.mjs", import.meta.url),
+    "utf8",
+  );
+  const replay = source
+    .split("const existing = await client.query(")[1]
+    .split("const context = await lifecycleContext")[0];
+  assert.ok(replay.includes("c.provider_code is not distinct from $3::text"));
+  assert.ok(
+    replay.includes(
+      "c.provider_credential_reference is not distinct from $4::text",
+    ),
+  );
+  const match = replay.indexOf("assertCredentialReplay294(");
+  assert.ok(
+    match > replay.indexOf("reservation_id !== reservationId") &&
+      match < replay.indexOf('await client.query("commit")'),
+  );
+  assert.match(replay, /generatedSecret: null/u);
 });
