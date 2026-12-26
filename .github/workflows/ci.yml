@@ -411,3 +411,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD305_SCHEDULING_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 302 last-item contention and exact POS replay
+        run: node scripts/build302-last-item.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD302_STOCK_ACK: ISOLATED_DB_ONLY
