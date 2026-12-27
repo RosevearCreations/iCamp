@@ -51,6 +51,7 @@ export async function changeStoreCartItemAction(form: FormData) {
       userId: session.user.id,
       actorSessionId: session.sessionId,
       cartId: field(form, "cartId"),
+      expectedRowVersion: Number(field(form, "rowVersion")),
       productId: field(form, "productId"),
       quantity: field(form, "quantity"),
     });
@@ -69,6 +70,7 @@ export async function saveStoreDeliveryAction(form: FormData) {
       userId: session.user.id,
       actorSessionId: session.sessionId,
       cartId: field(form, "cartId"),
+      expectedRowVersion: Number(field(form, "rowVersion")),
       requestReview: field(form, "intent") === "request_review",
       input: {
         fulfillmentPreference: field(form, "fulfillmentPreference"),

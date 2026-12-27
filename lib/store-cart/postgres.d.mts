@@ -79,6 +79,7 @@ export function setStoreCartLineQuantity(input: {
   userId: string;
   actorSessionId: string;
   cartId: string;
+  expectedRowVersion: number;
   productId: string;
   quantity: unknown;
 }): Promise<void>;
@@ -86,6 +87,7 @@ export function saveStoreDeliveryPlan(input: {
   userId: string;
   actorSessionId: string;
   cartId: string;
+  expectedRowVersion: number;
   requestReview?: boolean;
   input: {
     fulfillmentPreference: unknown;

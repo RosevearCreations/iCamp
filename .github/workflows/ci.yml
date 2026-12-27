@@ -417,3 +417,15 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD302_STOCK_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 293 private equipment permissions and audit receipts
+        run: node scripts/build293-equipment-receipt.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD293_EQUIPMENT_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 302 guest cart and staff review concurrency
+        run: node scripts/build302-guest-cart.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD302_CART_ACK: ISOLATED_DB_ONLY
