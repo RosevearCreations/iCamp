@@ -465,6 +465,11 @@ export default async function ManageRecreationPage({
                         name="requestId"
                         value={request.id}
                       />
+                      <input
+                        type="hidden"
+                        name="rowVersion"
+                        value={request.rowVersion}
+                      />
                       {request.status === "pending" ? (
                         <button
                           type="submit"
