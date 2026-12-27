@@ -97,7 +97,7 @@ export function saveStoreDeliveryPlan(input: {
 export function listStoreReviewQueue(input: {
   userId: string;
   campgroundId: string;
-}): Promise<StoreCart[]>;
+}): Promise<(StoreCart & { reviewBlocker: string | null })[]>;
 export function reviewStoreCart(input: {
   actorUserId: string;
   actorSessionId: string;

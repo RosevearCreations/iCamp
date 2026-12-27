@@ -76,6 +76,7 @@ export function reviewRecreationRequest(input: {
   actorSessionId: string;
   campgroundId: string;
   requestId: string;
+  expectedRowVersion: number;
   decision: string;
 }): Promise<void>;
 
