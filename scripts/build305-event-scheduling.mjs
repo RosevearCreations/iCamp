@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
 import pg from "pg";
+import { verifyArrivalJourney } from "./build294-arrival-journey.mjs";
 
 import { closeAuthorizationPoolForTests } from "../lib/authz/postgres.mjs";
 import {
@@ -110,6 +111,7 @@ try {
     }),
     /cancellation form/u,
   );
+  await verifyArrivalJourney(db, camp, actor.id, create);
   const cancel = { ...current, reason: "Synthetic weather closure" };
   const results = await Promise.all([
     cancelRecreationEvent305(cancel),
