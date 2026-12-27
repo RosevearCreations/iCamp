@@ -104,6 +104,24 @@ try {
       acceptingRequests: true,
     },
   });
+  const version = await one(
+    "select row_version from icamp_private.rental_planning_offers where id=$1",
+    [offerId],
+  );
+  const edit = {
+    ...manager,
+    assetId,
+    offerId,
+    expectedRowVersion: Number(version.row_version),
+    input: {
+      description: "Updated equipment instructions for testing.",
+      maxDays: 2,
+      isPublished: true,
+      acceptingRequests: true,
+    },
+  };
+  assert.equal(await saveRentalOffer(edit), offerId);
+  await assert.rejects(saveRentalOffer(edit), /offer changed/u);
   const guest = {
     userId,
     offerId,
