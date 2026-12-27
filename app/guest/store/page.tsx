@@ -221,6 +221,11 @@ export default async function GuestStoreCartPage({
                           <input type="hidden" name="cartId" value={cart.id} />
                           <input
                             type="hidden"
+                            name="rowVersion"
+                            value={cart.rowVersion}
+                          />
+                          <input
+                            type="hidden"
                             name="productId"
                             value={line.productId}
                           />
@@ -245,6 +250,11 @@ export default async function GuestStoreCartPage({
                 )}
                 <form action={saveStoreDeliveryAction} className={styles.form}>
                   <input type="hidden" name="cartId" value={cart.id} />
+                  <input
+                    type="hidden"
+                    name="rowVersion"
+                    value={cart.rowVersion}
+                  />
                   <label>
                     Handoff preference
                     <select
