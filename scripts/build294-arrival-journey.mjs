@@ -98,6 +98,12 @@ export async function verifyArrivalJourney(db, camp, actorUserId, create) {
     const retry = await provisionReservationCredential(pass);
     assert.equal(retry.assignment.id, issued.assignment.id);
     assert.ok(retry.generatedSecret === null);
+    const audit = await one(
+      "select reason,metadata from icamp_private.audit_events where campground_id=$1 and subject_id=$2 and action_key='access.credential.lifecycle.provision' and outcome='succeeded'",
+      [campgroundId, issued.assignment.credentialId],
+    );
+    assert.ok(audit.reason?.trim());
+    assert.equal(audit.metadata.generatedSecretStored, false);
     const eventId = await saveRecreationEvent({
       ...create,
       input: {
