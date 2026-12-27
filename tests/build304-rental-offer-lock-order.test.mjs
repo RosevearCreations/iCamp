@@ -54,3 +54,31 @@ test("304 rechecks the local end time after waiting on the offer lock", () => {
   assert.match(plan, /c.id=\$2 and c.organization_id=\$1/u);
   assert.ok(plan.includes("($4::date + $6::integer * interval '1 minute') >"));
 });
+
+test("304 locks tenant equipment before allocation and preserves existing receipts", () => {
+  const source = read("lib/rental-planner/allocations264-postgres.mjs")
+    .split("export async function reserveRentalAsset264")[1]
+    .split("export async function cancelRentalAsset264")[0];
+  const replay = source.indexOf("return resolveRentalAllocationReplay304");
+  const lock = source.indexOf("for update of o for share of a,eq");
+  const reject = source.indexOf("if (source.rowCount !== 1)");
+  const insert = source.indexOf(
+    "insert into icamp_private.rental_allocations264",
+  );
+  assert.ok(replay >= 0 && lock > replay && reject > lock && insert > reject);
+  assert.ok(
+    source.includes("join public.operational_equipment eq on eq.asset_id=a.id"),
+  );
+  assert.ok(!source.includes("left join public.operational_equipment"));
+  assert.ok(
+    source.includes(
+      "eq.organization_id=o.organization_id and eq.campground_id=o.campground_id",
+    ),
+  );
+  assert.ok(
+    source.includes("o.id=$1 and o.campground_id=$2 and o.organization_id=$3"),
+  );
+  assert.ok(
+    source.includes("eq.equipment_type in ('watercraft','cart','other')"),
+  );
+});
