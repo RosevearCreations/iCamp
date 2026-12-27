@@ -62,8 +62,9 @@ export interface CottageTurnoverOperationsWorkspace {
     linenComplete: boolean;
     housekeepingComplete: boolean;
     inventoryComplete: boolean;
-    damageFound: boolean;
-    securityIssueFound: boolean;
+    damageFound: boolean | null;
+    inspectionTemplateChanged: boolean;
+    securityIssueFound: boolean | null;
     housekeepingInspectedAt: string | null;
     inspectionOccurrenceId: string | null;
     inspectionStatus: string | null;

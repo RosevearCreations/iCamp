@@ -53,3 +53,31 @@ test("release mutation rejects cancelled and unknown damage evidence", () => {
   assert.match(source, /turnover.inspection_status !== "signed_off"/u);
   assert.match(source, /open_site_work_orders/u);
 });
+
+test("301 a replacement inspection template requires new sign-off before release", () => {
+  const source = readFileSync(
+    new URL("../lib/cottage-turnover-operations/postgres.mjs", import.meta.url),
+    "utf8",
+  );
+  const start = source
+    .split("export async function startCottageTurnoverFinalInspection(")[1]
+    .split("export async function releaseCottageTurnover(")[0];
+  assert.ok(
+    start.includes(
+      "prior.rows[0].template_id === turnover.final_inspection_template_id",
+    ),
+  );
+  assert.ok(start.includes("turnover.damage_found !== false"));
+  assert.ok(start.includes("turnover.security_issue_found !== false"));
+  const release = source.split(
+    "export async function releaseCottageTurnover(",
+  )[1];
+  assert.ok(release.includes("for share of ht"));
+  const mismatch = release.indexOf(
+    "turnover.evidence_template_id !== turnover.final_inspection_template_id",
+  );
+  assert.ok(
+    mismatch >= 0 &&
+      mismatch < release.indexOf("update public.cottage_turnovers"),
+  );
+});
