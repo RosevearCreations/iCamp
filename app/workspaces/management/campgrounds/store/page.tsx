@@ -266,6 +266,10 @@ export default async function ManageStorePage({
             id="store-review-queue"
             helpTopic="shell.overview"
           />
+          <p>
+            Pending requests appear first, oldest first. Up to 100 requests are
+            shown.
+          </p>
           {reviews.length === 0 ? (
             <p>No guest cart reviews have been requested.</p>
           ) : (
@@ -303,6 +307,12 @@ export default async function ManageStorePage({
                       </li>
                     ))}
                   </ul>
+                  {cart.reviewBlocker ? (
+                    <p>
+                      <strong>{cart.reviewBlocker}</strong> Decline this request
+                      or refresh after the guest updates the cart.
+                    </p>
+                  ) : null}
                   {cart.reviewState === "submitted" ? (
                     <form
                       action={reviewStoreCartAction}
@@ -323,6 +333,7 @@ export default async function ManageStorePage({
                         type="submit"
                         name="decision"
                         value="reviewed"
+                        disabled={Boolean(cart.reviewBlocker)}
                         className="primary-button"
                       >
                         Mark internally reviewed
