@@ -829,6 +829,24 @@ export default async function AccommodationAdministrationPage({
                           />
                         </label>
                         <label className={styles.field}>
+                          <span>Maximum stay in nights</span>
+                          <input
+                            type="number"
+                            name="stayLimitNights"
+                            min={1}
+                            max={365}
+                            step={1}
+                            defaultValue={
+                              accommodation.cottageDetails.stayLimitNights ?? ""
+                            }
+                            placeholder="Use campground rules"
+                          />
+                          <small>
+                            Leave blank to follow campground rules. A shorter
+                            seasonal or campground limit still applies.
+                          </small>
+                        </label>
+                        <label className={styles.field}>
                           <span>Kitchen</span>
                           <select
                             name="kitchenType"

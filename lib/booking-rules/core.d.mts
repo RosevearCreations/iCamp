@@ -50,7 +50,9 @@ export function validateBookingPolicyInput(
 export function validateCalendarPeriodInput(
   input: Record<string, unknown>,
 ): BookingCalendarPeriodInput;
+export function normalizeCottageStayLimit(value: unknown): number | null;
 export function evaluateBookingDateRules(input: {
+  cottageStayLimit?: number | null;
   policy: BookingRulePolicy;
   periods?: BookingCalendarPeriod[];
   arrivalDate: string;

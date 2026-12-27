@@ -56,6 +56,7 @@ export interface AccommodationRecord {
     bedroomCount: number;
     bedCount: number;
     maxOccupancy: number;
+    stayLimitNights: number | null;
     kitchenType: "none" | "kitchenette" | "full";
     washroomType: "none" | "shared" | "private";
     showerType: "none" | "shared" | "private";
@@ -171,6 +172,7 @@ export function updateRentalCottageDetails(input: {
   bedroomCount: number | string;
   bedCount: number | string;
   maxOccupancy: number | string;
+  stayLimitNights?: number | string | null;
   kitchenType: string;
   washroomType: string;
   showerType: string;
