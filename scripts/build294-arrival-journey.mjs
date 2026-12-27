@@ -42,8 +42,8 @@ export async function verifyArrivalJourney(db, camp, actorUserId, create) {
       [code.toLowerCase() + "@test.invalid"],
     );
     const { id: section } = await one(
-      "select id from public.campground_sections where campground_id=$1 and lifecycle_state='active' order by id limit 1",
-      [campgroundId],
+      "insert into public.campground_sections(organization_id,campground_id,name,code,sort_order) values($1,$2,'Synthetic arrivals',$3,294) returning id",
+      [org, campgroundId, code],
     );
     await db.query("begin");
     const { id: map } = await one(
