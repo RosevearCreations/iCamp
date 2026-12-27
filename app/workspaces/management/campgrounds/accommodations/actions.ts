@@ -175,6 +175,9 @@ export async function updateRentalCottageDetailsAction(formData: FormData) {
     bedroomCount: field(formData, "bedroomCount"),
     bedCount: field(formData, "bedCount"),
     maxOccupancy: field(formData, "maxOccupancy"),
+    stayLimitNights: formData.has("stayLimitNights")
+      ? field(formData, "stayLimitNights")
+      : undefined,
     kitchenType: field(formData, "kitchenType"),
     washroomType: field(formData, "washroomType"),
     showerType: field(formData, "showerType"),
