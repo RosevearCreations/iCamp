@@ -56,6 +56,17 @@ try {
     "insert into icamp_private.store_catalog_products(organization_id,campground_id,sku,name,description,category,is_published,reviewed_by_user_id,reviewed_at) values($1,$2,'TEST302','Sample ice','Fictional ice pack','food',true,$3,now()) returning id",
     [org, camp, actor],
   );
+  const setStock = (quantity) =>
+    db.query(
+      "update icamp_private.store_catalog_products set staff_reported_stock=$1,stock_verified_at=now() where id=$2",
+      [quantity, productId],
+    );
+  await setStock(0);
+  await assert.rejects(
+    addToStoreCart({ userId, campgroundId: camp, productId, quantity: 1 }),
+    /available stock/u,
+  );
+  await setStock(1);
   const cartId = await addToStoreCart({
     userId,
     campgroundId: camp,
@@ -68,6 +79,16 @@ try {
     cartId,
     expectedRowVersion: (await read()).rowVersion,
   };
+  await assert.rejects(
+    addToStoreCart({ userId, campgroundId: camp, productId, quantity: 1 }),
+    /available stock/u,
+  );
+  await assert.rejects(
+    setStoreCartLineQuantity({ ...base, productId, quantity: 2 }),
+    /available stock/u,
+  );
+  assert.equal((await read()).lines[0].quantity, 1);
+  await setStock(5);
   const attempts = await Promise.allSettled(
     [2, 3].map((quantity) =>
       setStoreCartLineQuantity({ ...base, productId, quantity }),
@@ -88,6 +109,17 @@ try {
   );
   const updated = await read();
   assert.ok([2, 3].includes(updated.lines[0].quantity));
+  await setStock(0);
+  await assert.rejects(
+    saveStoreDeliveryPlan({
+      ...base,
+      input,
+      requestReview: true,
+      expectedRowVersion: updated.rowVersion,
+    }),
+    /available stock/u,
+  );
+  await setStock(5);
   await saveStoreDeliveryPlan({
     ...base,
     input,
@@ -96,6 +128,18 @@ try {
   });
   const submitted = await read();
   assert.equal(submitted.reviewState, "submitted");
+  await setStock(0);
+  await assert.rejects(
+    reviewStoreCart({
+      cartId,
+      actorUserId: actor,
+      campgroundId: camp,
+      decision: "reviewed",
+      expectedRowVersion: submitted.rowVersion,
+    }),
+    /available stock/u,
+  );
+  await setStock(5);
   await reviewStoreCart({
     cartId,
     actorUserId: actor,
