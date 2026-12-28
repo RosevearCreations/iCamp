@@ -429,3 +429,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD302_CART_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 304 guest and staff rental journey
+        run: node scripts/build304-rental-journey.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD304_RENTAL_ACK: ISOLATED_DB_ONLY
