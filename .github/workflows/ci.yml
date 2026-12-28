@@ -435,3 +435,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD304_RENTAL_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 293 simulated payments, cancellation, inspections and free pickup
+        run: node scripts/build293-business-acceptance.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD293_OPERATIONS_ACK: ISOLATED_DB_ONLY
