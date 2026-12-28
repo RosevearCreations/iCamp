@@ -199,6 +199,11 @@ export default async function CampRosevearImportPage({
             </>
           )}
         </section>
+        <section className="content-panel">
+          <Link href={path + "/operations"}>
+            Browse private operational test data
+          </Link>
+        </section>
         <BlueprintImport />
         <FolderImport />
       </div>
