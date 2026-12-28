@@ -419,6 +419,11 @@ export default async function ManageRentalPlannerPage({
                         name="requestId"
                         value={request.id}
                       />
+                      <input
+                        type="hidden"
+                        name="rowVersion"
+                        value={request.rowVersion}
+                      />
                       {request.status === "pending" ? (
                         <button
                           className="primary-button"

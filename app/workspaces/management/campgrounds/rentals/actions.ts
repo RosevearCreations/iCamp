@@ -62,6 +62,7 @@ export async function reviewRentalPlanningAction(form: FormData) {
       actorSessionId: session.sessionId,
       campgroundId,
       requestId: field(form, "requestId"),
+      expectedRowVersion: Number(field(form, "rowVersion")),
       decision: field(form, "decision"),
     });
     revalidatePath(path);
