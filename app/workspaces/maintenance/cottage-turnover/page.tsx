@@ -132,8 +132,8 @@ export default async function CottageHousekeepingTurnoverPage({
       turnover.linenComplete &&
       turnover.housekeepingComplete &&
       turnover.inventoryComplete &&
-      !turnover.damageFound &&
-      !turnover.securityIssueFound,
+      turnover.damageFound === false &&
+      turnover.securityIssueFound === false,
   ).length;
 
   return (
@@ -372,8 +372,8 @@ export default async function CottageHousekeepingTurnoverPage({
                   turnover.linenComplete &&
                   turnover.housekeepingComplete &&
                   turnover.inventoryComplete &&
-                  !turnover.damageFound &&
-                  !turnover.securityIssueFound;
+                  turnover.damageFound === false &&
+                  turnover.securityIssueFound === false;
                 const inspectionClear =
                   turnover.inspectionStatus === "signed_off" &&
                   turnover.openCorrectiveWorkOrders === 0 &&
@@ -387,9 +387,11 @@ export default async function CottageHousekeepingTurnoverPage({
                   checklistReady &&
                   housekeepingReady &&
                   (!turnover.inspectionOccurrenceId ||
+                    turnover.inspectionTemplateChanged ||
                     turnover.inspectionStatus === "rejected");
                 const canRelease =
                   canManageAccommodation &&
+                  turnover.status !== "cancelled" &&
                   turnover.releaseRequired &&
                   !turnover.releasedAt &&
                   checklistReady &&
@@ -504,6 +506,12 @@ export default async function CottageHousekeepingTurnoverPage({
                       </p>
                     ) : null}
 
+                    {turnover.inspectionTemplateChanged ? (
+                      <p>
+                        The final inspection template changed. Start a new
+                        inspection before releasing this cottage.
+                      </p>
+                    ) : null}
                     {turnover.inspectionStatus === "signed_off" &&
                     turnover.openCorrectiveWorkOrders > 0 ? (
                       <p className={styles.warning}>

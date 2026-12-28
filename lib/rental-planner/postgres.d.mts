@@ -42,7 +42,7 @@ export function listRentalAssetCandidates(input: {
 export function listManagedRentalRequests(input: {
   userId: string;
   campgroundId: string;
-}): Promise<RentalRequest[]>;
+}): Promise<(RentalRequest & { rowVersion: number })[]>;
 export function saveRentalOffer(input: {
   actorUserId: string;
   actorSessionId: string;
@@ -84,5 +84,6 @@ export function reviewRentalPlanningRequest(input: {
   actorSessionId: string;
   campgroundId: string;
   requestId: string;
+  expectedRowVersion: number;
   decision: string;
 }): Promise<void>;
