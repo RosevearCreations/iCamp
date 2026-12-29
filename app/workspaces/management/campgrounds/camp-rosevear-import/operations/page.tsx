@@ -124,62 +124,6 @@ export default async function Page({
             </label>{" "}
             <button type="submit">Browse</button>
           </form>
-          <h2>Operational rehearsal</h2>
-          <p>
-            Replay 19 cases using private sample records. Each run starts fresh.
-            Decisions and balances exist only for this request. No live changes,
-            notifications, safety approvals or multi-user guarantees.
-          </p>
-          <Link
-            prefetch={false}
-            href={{
-              pathname: path,
-              query: {
-                run: "demo",
-                category: section,
-                q: search,
-                page: current,
-              },
-            }}
-          >
-            Run the rehearsal
-          </Link>
-          {run === "demo" &&
-            (data.checks.length === 0 ? (
-              <p>Rehearsal unavailable. Check the imported category counts.</p>
-            ) : (
-              <div>
-                <h3>
-                  {
-                    data.checks.filter((item: { pass: boolean }) => item.pass)
-                      .length
-                  }{" "}
-                  of {data.checks.length} simulation checks passed
-                </h3>
-                <p>
-                  W refers to the Build 304–305 scenarios. T refers to the
-                  original test scenarios.
-                </p>
-                {data.checks.map(
-                  (item: {
-                    id: string;
-                    name: string;
-                    pass: boolean;
-                    detail: string;
-                  }) => (
-                    <details key={item.id} open={!item.pass}>
-                      <summary>
-                        {item.pass ? "Pass" : "Review"} · {item.id} ·{" "}
-                        {item.name}
-                      </summary>
-                      <p>{item.detail}</p>
-                    </details>
-                  ),
-                )}
-              </div>
-            ))}
-        </section>
-        <section className="content-panel">
           <form action={path}>
             <label>
               Search across categories{" "}
