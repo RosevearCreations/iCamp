@@ -441,3 +441,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD293_OPERATIONS_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 293 saved appeal and berth contention
+        run: node scripts/build293-shared.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD293_SHARED_ACK: ISOLATED_DB_ONLY
