@@ -56,6 +56,9 @@ export default async function Page({
         </section>
         <section className="content-panel">
           <h2>Operational rehearsal</h2>
+          <Link href={path + "/shared"} prefetch={false}>
+            Open saved appeal and berth exercises
+          </Link>
           <p>
             Replay 19 cases using private sample records. Each run starts fresh.
             Decisions and balances exist only for this request. No live changes,
