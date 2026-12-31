@@ -1,0 +1,32 @@
+name: iCamp production Sysop source proof
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: icamp-production-sysop-source-proof
+  cancel-in-progress: true
+
+jobs:
+  source-proof:
+    if: github.repository == 'RosevearCreations/iCamp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Verify deployed source without claiming receiver enrollment
+        env:
+          EXPECTED_ICAMP_MAIN: ${{ github.sha }}
+          ROSEVEAR_SYSOP_TELEMETRY_READ_TOKEN: ${{ secrets.ROSEVEAR_SYSOP_TELEMETRY_READ_TOKEN }}
+          ICAMP_SYSOP_PUBLIC_KEY_PEM: ${{ secrets.ICAMP_SYSOP_PUBLIC_KEY_PEM }}
+          ICAMP_SYSOP_PUBLIC_KEY_SHA256: ${{ secrets.ICAMP_SYSOP_PUBLIC_KEY_SHA256 }}
+        run: node scripts/icamp-sysop-source-proof.mjs
