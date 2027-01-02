@@ -57,6 +57,11 @@ export default async function Page({
         <section className="content-panel">
           <h2>Operational rehearsal</h2>
           <p>
+            <Link href={path + "/facility-readiness"} prefetch={false}>
+              Facility closure and accessibility readiness
+            </Link>
+          </p>
+          <p>
             <Link href={path + "/coverage"} prefetch={false}>
               Staff qualifications and shift coverage
             </Link>
