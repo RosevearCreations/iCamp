@@ -459,3 +459,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD307_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 308 materials and stock transfers
+        run: node scripts/build308-stock.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD308_ACK: ISOLATED_DB_ONLY
