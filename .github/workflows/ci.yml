@@ -453,3 +453,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD306_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 307 supplier and purchase-order lifecycle
+        run: node scripts/build307-orders.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD307_ACK: ISOLATED_DB_ONLY
