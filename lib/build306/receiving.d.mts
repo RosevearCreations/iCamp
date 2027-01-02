@@ -3,6 +3,7 @@ type Summary = {
   lines: {
     id: string;
     material: string;
+    order_status: string;
     ordered: number;
     baseline: number;
     saved: number;
