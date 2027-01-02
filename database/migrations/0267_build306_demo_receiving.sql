@@ -26,6 +26,10 @@ begin
   if not found or src->>'material_id' is distinct from new.material_id then
     raise exception 'Invalid fictional purchase line';
   end if;
+  perform fixture_id from icamp_private.camp_rosevear_operations293
+    where fixture_id=src->>'purchase_order_id' and section='purchase_orders'
+      and payload @> '{"fictional":true}' and payload->>'status' in ('ordered','partial') for share;
+  if not found then raise exception 'Purchase order is closed or unavailable'; end if;
   ordered := (src->>'ordered_qty')::bigint;
   baseline := (src->>'received_qty')::bigint;
   select coalesce(sum((payload->>'quantity')::bigint),0) into previous
