@@ -465,3 +465,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD308_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 309 equipment dispatch and recovery
+        run: node scripts/build309-dispatch.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD309_ACK: ISOLATED_DB_ONLY
