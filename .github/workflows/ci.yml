@@ -507,3 +507,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD315_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 316 Wi-Fi entitlement lifecycle
+        run: node scripts/build316-wifi.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD316_ACK: ISOLATED_DB_ONLY
