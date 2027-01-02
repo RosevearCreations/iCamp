@@ -447,3 +447,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD293_SHARED_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 306 saved receiving and material reconciliation
+        run: node scripts/build306-receiving.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD306_ACK: ISOLATED_DB_ONLY
