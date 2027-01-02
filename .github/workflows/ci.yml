@@ -483,3 +483,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD311_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 312 facility closure and accessibility readiness
+        run: node scripts/build312-facility.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD312_ACK: ISOLATED_DB_ONLY
