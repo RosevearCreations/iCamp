@@ -57,6 +57,11 @@ export default async function Page({
         <section className="content-panel">
           <h2>Operational rehearsal</h2>
           <p>
+            <Link href={path + "/wifi"} prefetch={false}>
+              Wi-Fi entitlement lifecycle
+            </Link>
+          </p>
+          <p>
             <Link href={path + "/mobility"} prefetch={false}>
               Golf cart and mobility permit lifecycle
             </Link>
