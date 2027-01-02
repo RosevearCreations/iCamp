@@ -36,12 +36,25 @@ async function run(client, user, input) {
   }
 }
 try {
+  const order = "CR-T-PURCHASE-ORDERS-9001",
+    cancelled = "CR-T-PURCHASE-ORDERS-9002",
+    closedLine = "CR-T-PURCHASE-ORDER-LINES-9003";
+  await f(order, "purchase_orders", { status: "partial" });
+  await f(cancelled, "purchase_orders", { status: "cancelled" });
+  await f(closedLine, "purchase_order_lines", {
+    purchase_order_id: cancelled,
+    material_id: material,
+    ordered_qty: 10,
+    received_qty: 0,
+  });
   await f(line, "purchase_order_lines", {
+    purchase_order_id: order,
     material_id: material,
     ordered_qty: 10,
     received_qty: 4,
   });
   await f(bad, "purchase_order_lines", {
+    purchase_order_id: order,
     material_id: material,
     ordered_qty: 10,
     received_qty: 4,
@@ -51,6 +64,14 @@ try {
     quantity: 4,
   });
   const first = { requestId: randomUUID(), lineId: line, quantity: "2" };
+  assert.equal(await run(a, actor, { ...first, lineId: closedLine }), "closed");
+  await assert.rejects(
+    a.query(
+      "insert into icamp_private.rosevear_purchase_receipts306(request_id,line_id,material_id,quantity,recorded_by) values($1,$2,$3,1,$4)",
+      [randomUUID(), closedLine, material, actor],
+    ),
+    /closed or unavailable/,
+  );
   assert.equal(await run(a, actor, { ...first, quantity: "1.5" }), "invalid");
   assert.equal(await run(a, actor, { ...first, lineId: bad }), "reconcile");
   assert.equal(await run(a, actor, { ...first, quantity: "7" }), "excess");
