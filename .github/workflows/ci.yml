@@ -489,3 +489,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD312_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 313 event capacity and waitlist promotion
+        run: node scripts/build313-waitlist.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD313_ACK: ISOLATED_DB_ONLY
