@@ -495,3 +495,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD313_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 314 marina reservation cancellation
+        run: node scripts/build314-marina.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD314_ACK: ISOLATED_DB_ONLY
