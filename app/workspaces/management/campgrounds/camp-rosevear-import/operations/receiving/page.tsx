@@ -19,6 +19,7 @@ const notices = new Map([
     "Receipt saved. Remaining quantity and material totals updated.",
   ],
   ["replayed", "This receipt was already recorded. No extra stock was added."],
+  ["closed", "This purchase order is closed or unavailable."],
   ["conflict", "This request ID is already assigned to another receipt."],
   [
     "invalid",
@@ -54,7 +55,10 @@ export default async function Page({
   const data = await receiveDemo306(session);
   if (!data) redirect("/auth/not-authorized");
   const open = data.lines.filter(
-    (x) => x.remaining > 0 && x.original_received === x.baseline,
+    (x) =>
+      ["ordered", "partial"].includes(x.order_status) &&
+      x.remaining > 0 &&
+      x.original_received === x.baseline,
   );
   const sum = (field: "ordered" | "baseline" | "saved" | "remaining") =>
     data.lines.reduce((n, x) => n + x[field], 0);
@@ -95,8 +99,8 @@ export default async function Page({
               <dd>{sum("saved")}</dd>
             </div>
             <div>
-              <dt>Remaining</dt>
-              <dd>{sum("remaining")}</dd>
+              <dt>Eligible remaining</dt>
+              <dd>{open.reduce((n, x) => n + x.remaining, 0)}</dd>
             </div>
           </dl>
           {open.length > 0 ? (
@@ -139,6 +143,7 @@ export default async function Page({
               <tr>
                 <th>Line</th>
                 <th>Material</th>
+                <th>Order status</th>
                 <th>Ordered</th>
                 <th>Imported</th>
                 <th>Saved</th>
@@ -150,6 +155,7 @@ export default async function Page({
                 <tr key={x.id}>
                   <td>{x.id}</td>
                   <td>{x.material}</td>
+                  <td>{x.order_status}</td>
                   <td>{x.ordered}</td>
                   <td>
                     {x.baseline}
