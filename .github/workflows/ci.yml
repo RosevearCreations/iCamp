@@ -477,3 +477,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD310_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 311 staff qualification and shift coverage
+        run: node scripts/build311-coverage.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD311_ACK: ISOLATED_DB_ONLY
