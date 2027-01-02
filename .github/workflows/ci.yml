@@ -471,3 +471,9 @@ jobs:
         env:
           ICAMP_APP_ENV: test
           ICAMP_BUILD309_ACK: ISOLATED_DB_ONLY
+
+      - name: Build 310 rental custody and deposit simulation
+        run: node scripts/build310-rentals.mjs
+        env:
+          ICAMP_APP_ENV: test
+          ICAMP_BUILD310_ACK: ISOLATED_DB_ONLY
